@@ -242,22 +242,26 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
 .btn--ghost:hover { border-color: #fff; }
 
-/* ── 히어로 (실제 타일 시공 사진 배경) ──────────────── */
+/* ── 히어로 (실제 타일 시공 영상 배경) ──────────────── */
 .hero {
   position: relative;
+  overflow: hidden;
   background-color: #10161E;
-  background-image:
-    linear-gradient(105deg, rgba(16,22,30,.86) 0%, rgba(16,22,30,.68) 55%, rgba(16,22,30,.52) 100%),
-    url("img/hero.jpg");
+  background-image: url("img/hero.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   color: #fff;
 }
+/* 히어로 배경 영상: 백시멘트 제거 시공 장면 무음 루프 (poster/hero.jpg는 영상 못 여는 기기용) */
+.hero-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, rgba(16,22,30,.86) 0%, rgba(16,22,30,.68) 55%, rgba(16,22,30,.52) 100%); }
+.hero > .wrap { position: relative; z-index: 2; }
 .hero :focus-visible { outline-color: #38BDF8; }
-.hero-grid { display: grid; gap: 34px; padding-top: 44px; padding-bottom: 28px; }
+/* 우측 타일 상세 카드 제거 후: 단일 열 + 최대 폭 680px 중앙 정렬 (영상이 좌우·배경으로 시원하게 드러나도록) */
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 34px; max-width: 680px; padding-top: 44px; padding-bottom: 28px; }
 @media (min-width: 960px) {
-  .hero-grid { grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; padding-top: 74px; padding-bottom: 44px; }
+  .hero-grid { padding-top: 74px; padding-bottom: 44px; }
 }
 .hero-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: rgba(255,255,255,.12); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 13px; font-weight: 600; color: #fff; line-height: 1.4; }
 .hero-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #38BDF8; box-shadow: 0 0 0 3px rgba(56,189,248,.22); flex: none; }
@@ -275,19 +279,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero .btn--primary:hover { background: #fff; color: var(--blue-dark); border-color: #fff; }
 .hero .btn--outline { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .hero .btn--outline:hover { background: rgba(255,255,255,.2); border-color: #fff; color: #fff; }
-.hero-tile { min-width: 0; }
-.tile-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 48px -30px rgba(26,34,44,.35); overflow: hidden; }
-.hero .tile-card { border-color: rgba(255,255,255,.9); box-shadow: 0 36px 64px -28px rgba(0,0,0,.7), 0 10px 22px -12px rgba(0,0,0,.45); }
-.tile-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px 12px; }
-.tile-card-top strong { font-size: 12px; font-weight: 800; letter-spacing: 0.13em; color: var(--char); }
-.tile-card-top span { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--mist); font-size: 11.5px; font-weight: 700; color: var(--char); }
-.tile-figure { margin: 0 18px; }
-.tile-figure svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; }
-.tile-card-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 14px 18px 18px; }
-.tile-card-foot strong { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; }
-.tile-card-foot span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--grey); line-height: 1.45; }
-.tile-card-foot a { flex: none; font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.hero-facts { position: relative; background: #fff; box-shadow: 0 -20px 40px -24px rgba(0,0,0,.65); }
+.hero-facts { position: relative; z-index: 2; background: #fff; box-shadow: 0 -20px 40px -24px rgba(0,0,0,.65); }
 .hero-facts-in { display: grid; grid-template-columns: repeat(3, 1fr); }
 @media (min-width: 760px) {
   .hero-facts { width: calc(100% - 2 * var(--pad)); max-width: calc(1180px - 2 * var(--pad)); margin: 0 auto 30px; border: 1px solid rgba(255,255,255,.7); border-radius: var(--radius); background: rgba(255,255,255,.96); box-shadow: 0 26px 44px -22px rgba(0,0,0,.62), 0 4px 12px -6px rgba(0,0,0,.35); }
@@ -548,6 +540,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; scroll-behavior: auto !important; }
   .shot:active img { transform: none; }
   .site-btn:hover .site-thumb img { transform: none; }
+  .hero-bg { display: none; }
 }
 </style>
 </head>
@@ -575,6 +568,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
   <!-- 히어로 -->
   <section class="hero" aria-label="청담컴퍼니 소개">
+    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="img/hero.jpg" aria-hidden="true" tabindex="-1">
+      <source src="img/hero-bg.mp4" type="video/mp4">
+    </video>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="hero-pill" data-cd="hero.pill">서울 · 경기 · 충청 지역 출장 (그 외 지역 별도 문의)</p>
@@ -590,45 +586,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
         </div>
       </div>
 
-      <div class="hero-tile">
-        <div class="tile-card">
-          <div class="tile-card-top">
-            <strong>ARCHITECTURAL TILE DETAIL</strong>
-            <span>샘플 미리보기</span>
-          </div>
-          <figure class="tile-figure">
-            <svg viewBox="0 0 440 300" role="img" aria-label="타일 단면 상세 — 줄눈을 타일 두께 2/3 이상 깊게 파내 케라폭시로 채운 구조" xmlns="http://www.w3.org/2000/svg">
-              <rect width="440" height="300" fill="#F3F7FB"/>
-              <rect x="16" y="16" width="408" height="268" fill="#C3CFDB"/>
-              <rect x="16" y="16" width="198" height="92" fill="#FFFFFF" stroke="#DCE5EE" stroke-width="1"/>
-              <rect x="222" y="16" width="202" height="92" fill="#FFFFFF" stroke="#DCE5EE" stroke-width="1"/>
-              <rect x="16" y="116" width="112" height="92" fill="#FFFFFF" stroke="#DCE5EE" stroke-width="1"/>
-              <rect x="136" y="116" width="168" height="92" fill="#FFFFFF" stroke="#DCE5EE" stroke-width="1"/>
-              <rect x="312" y="116" width="112" height="92" fill="#FFFFFF" stroke="#DCE5EE" stroke-width="1"/>
-              <rect x="16" y="216" width="198" height="68" fill="#FFFFFF" stroke="#DCE5EE" stroke-width="1"/>
-              <rect x="222" y="216" width="202" height="68" fill="#FFFFFF" stroke="#DCE5EE" stroke-width="1"/>
-              <rect x="360" y="36" width="34" height="6" rx="3" fill="#C3CFDB"/>
-              <rect x="374" y="48" width="20" height="6" rx="3" fill="#C3CFDB"/>
-              <circle cx="218" cy="212" r="30" fill="none" stroke="#1A222C" stroke-width="1.6" stroke-dasharray="5 5"/>
-              <path d="M239 233 L256 242" fill="none" stroke="#1A222C" stroke-width="1.4"/>
-              <rect x="250" y="186" width="178" height="96" rx="6" fill="#1A222C"/>
-              <text x="260" y="204" font-family="Pretendard, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.08em" fill="#FFFFFF">KERAPOXY FILL DEPTH</text>
-              <rect x="260" y="212" width="68" height="22" rx="2" fill="#FFFFFF"/>
-              <rect x="294" y="212" width="10" height="22" fill="#C3CFDB"/>
-              <rect x="294" y="212" width="10" height="15" fill="#0077C5"/>
-              <text x="336" y="228" font-family="Pretendard, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">2/3+</text>
-              <text x="260" y="256" font-family="Pretendard, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#C9D6E2">타일 두께 2/3 이상 충진</text>
-            </svg>
-          </figure>
-          <div class="tile-card-foot">
-            <div>
-              <strong>이탈리아 정품 Mapei Kerapoxy</strong>
-              <span>저흡수 · 고내구 · 무광 스톤 마감</span>
-            </div>
-            <a href="#materials">소재 비교 보기</a>
-          </div>
-        </div>
-      </div>
     </div>
     <div class="hero-facts">
       <div class="wrap hero-facts-in">
