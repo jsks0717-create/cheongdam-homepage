@@ -242,34 +242,42 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
 .btn--ghost:hover { border-color: #fff; }
 
-/* ── 히어로 ─────────────────────────────────────────── */
+/* ── 히어로 (실제 타일 시공 사진 배경) ──────────────── */
 .hero {
   position: relative;
-  background-color: var(--white);
+  background-color: #10161E;
   background-image:
-    linear-gradient(to right, rgba(26,34,44,.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(26,34,44,.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  border-bottom: 1px solid var(--line);
+    linear-gradient(105deg, rgba(16,22,30,.86) 0%, rgba(16,22,30,.68) 55%, rgba(16,22,30,.52) 100%),
+    url("img/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
 }
-.hero-grid { display: grid; gap: 34px; padding-top: 44px; padding-bottom: 40px; }
+.hero :focus-visible { outline-color: #38BDF8; }
+.hero-grid { display: grid; gap: 34px; padding-top: 44px; padding-bottom: 28px; }
 @media (min-width: 960px) {
-  .hero-grid { grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; padding-top: 74px; padding-bottom: 58px; }
+  .hero-grid { grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; padding-top: 74px; padding-bottom: 44px; }
 }
-.hero-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; color: var(--char); line-height: 1.4; }
-.hero-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex: none; }
+.hero-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: rgba(255,255,255,.12); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 13px; font-weight: 600; color: #fff; line-height: 1.4; }
+.hero-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #38BDF8; box-shadow: 0 0 0 3px rgba(56,189,248,.22); flex: none; }
 .hero-title { margin-top: 20px; }
-.h1-slogan { display: block; color: var(--blue); font-size: clamp(34px, 9.4vw, 58px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; }
-.h1-key { display: block; margin-top: 10px; color: var(--char); font-size: clamp(23px, 5.8vw, 37px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.28; }
-.hero-lead { margin-top: 20px; font-size: 16px; line-height: 1.72; color: var(--char-2); max-width: 33em; }
+.h1-slogan { display: block; color: #38BDF8; font-size: clamp(34px, 9.4vw, 58px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; text-shadow: 0 2px 16px rgba(8,12,18,.4); }
+.h1-key { display: block; margin-top: 10px; color: #FFFFFF; font-size: clamp(23px, 5.8vw, 37px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.28; text-shadow: 0 1px 12px rgba(8,12,18,.4); }
+.hero-lead { margin-top: 20px; font-size: 16px; line-height: 1.72; color: rgba(255,255,255,.88); max-width: 33em; text-shadow: 0 1px 8px rgba(8,12,18,.35); }
 .hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 26px; max-width: 560px; }
 .hero-btns .btn:last-child { grid-column: 1 / -1; }
 @media (min-width: 560px) {
   .hero-btns { display: flex; flex-wrap: wrap; gap: 8px; }
   .hero-btns .btn:last-child { grid-column: auto; }
 }
+.hero .btn--primary { background: var(--blue); color: #fff; border-color: rgba(255,255,255,.22); box-shadow: 0 16px 30px -16px rgba(0,119,197,.9), 0 2px 8px rgba(8,12,18,.4); }
+.hero .btn--primary:hover { background: #fff; color: var(--blue-dark); border-color: #fff; }
+.hero .btn--outline { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hero .btn--outline:hover { background: rgba(255,255,255,.2); border-color: #fff; color: #fff; }
 .hero-tile { min-width: 0; }
 .tile-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 48px -30px rgba(26,34,44,.35); overflow: hidden; }
+.hero .tile-card { border-color: rgba(255,255,255,.9); box-shadow: 0 36px 64px -28px rgba(0,0,0,.7), 0 10px 22px -12px rgba(0,0,0,.45); }
 .tile-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px 12px; }
 .tile-card-top strong { font-size: 12px; font-weight: 800; letter-spacing: 0.13em; color: var(--char); }
 .tile-card-top span { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--mist); font-size: 11.5px; font-weight: 700; color: var(--char); }
@@ -279,11 +287,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .tile-card-foot strong { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; }
 .tile-card-foot span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--grey); line-height: 1.45; }
 .tile-card-foot a { flex: none; font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.hero-facts { border-top: 1px solid var(--line); background: rgba(255,255,255,.72); }
+.hero-facts { position: relative; background: #fff; box-shadow: 0 -20px 40px -24px rgba(0,0,0,.65); }
 .hero-facts-in { display: grid; grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 760px) {
+  .hero-facts { width: calc(100% - 2 * var(--pad)); max-width: calc(1180px - 2 * var(--pad)); margin: 0 auto 30px; border: 1px solid rgba(255,255,255,.7); border-radius: var(--radius); background: rgba(255,255,255,.96); box-shadow: 0 26px 44px -22px rgba(0,0,0,.62), 0 4px 12px -6px rgba(0,0,0,.35); }
+  .hero-facts-in { max-width: none; padding-left: 18px; padding-right: 18px; }
+}
 .hero-fact { padding: 15px 10px 15px 0; min-width: 0; }
+.hero-fact:last-child { padding-right: 0; }
 .hero-fact + .hero-fact { padding-left: 14px; border-left: 1px solid var(--line); }
-.hero-fact small { display: block; font-size: 11.5px; font-weight: 600; color: var(--grey); line-height: 1.4; }
+.hero-fact small { display: block; font-size: 11.5px; font-weight: 600; color: var(--char-2); line-height: 1.4; }
 .hero-fact strong { display: block; margin-top: 2px; font-size: clamp(15px, 4.2vw, 20px); font-weight: 800; letter-spacing: -0.01em; color: var(--char); line-height: 1.3; }
 
 /* ── 섹션 공통 ──────────────────────────────────────── */
@@ -620,7 +633,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     <div class="hero-facts">
       <div class="wrap hero-facts-in">
         <div class="hero-fact"><small data-cd="hero.facts.0.label">시공 원칙</small><strong data-cd="hero.facts.0.value">하루 한 집</strong></div>
-        <div class="hero-fact"><small data-cd="hero.facts.1.label">작업 주제</small><strong data-cd="hero.facts.1.value">대표 직접 시공</strong></div>
+        <div class="hero-fact"><small data-cd="hero.facts.1.label">작업 주체</small><strong data-cd="hero.facts.1.value">대표 직접 시공</strong></div>
         <div class="hero-fact"><small data-cd="hero.facts.2.label">밑작업 깊이</small><strong data-cd="hero.facts.2.value">타일 2/3 이상</strong></div>
       </div>
     </div>
