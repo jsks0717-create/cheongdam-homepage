@@ -254,7 +254,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: #fff;
 }
 /* 히어로 배경 영상: 백시멘트 제거 시공 장면 무음 루프 (poster/hero.jpg는 영상 못 여는 기기용) */
-.hero-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; pointer-events: none; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, rgba(16,22,30,.86) 0%, rgba(16,22,30,.68) 55%, rgba(16,22,30,.52) 100%); }
 .hero > .wrap { position: relative; z-index: 2; }
 .hero :focus-visible { outline-color: #38BDF8; }
