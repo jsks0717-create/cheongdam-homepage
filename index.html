@@ -319,23 +319,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pcard--dark .ptag { background: rgba(255,255,255,.14); color: #fff; }
 .pcard--dark p { color: rgba(255,255,255,.78); }
 
-/* ── 전·후 비교 슬라이더 (기존 구조·비율·동작 그대로) ── */
+/* ── 3단계 전·후 비교 슬라이더 (시공 전 / 백시멘트 제거 후 / 시공 후) ── */
 .ba-panel { margin-top: 26px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
 @media (min-width: 760px) { .ba-panel { padding: 20px; max-width: 840px; margin-left: auto; margin-right: auto; } }
 .ba-panel .ba { margin-top: 0; }
-.ba { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #1a1d1e; border-radius: 2px; user-select: none; -webkit-user-select: none; --pos: 50%; }
+.ba { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #1a1d1e; border-radius: 2px; user-select: none; -webkit-user-select: none; --h1: 33%; --h2: 67%; touch-action: pan-y; }
 .ba-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.ba-after { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.ba-tag { position: absolute; top: 12px; z-index: 3; padding: 5px 11px; font-size: 13px; font-weight: 700; color: #fff; border-radius: 2px; background: rgba(26,34,44,.82); transition: opacity .18s ease; pointer-events: none; }
-.ba-tag--b { left: 12px; }
-.ba-tag--a { right: 12px; background: var(--blue); color: #fff; }
-.ba.is-after .ba-tag--b, .ba.is-before .ba-tag--a { opacity: 0; }
-.ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,.45); z-index: 4; pointer-events: none; }
-.ba-knob { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: #fff; color: var(--char); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 14px rgba(0,0,0,.4); }
+.ba-layer { position: absolute; inset: 0; pointer-events: none; }
+.ba-layer--prep { clip-path: inset(0 calc(100% - var(--h2)) 0 0); }
+.ba-layer--before { clip-path: inset(0 calc(100% - var(--h1)) 0 0); }
+.ba-tag { position: absolute; top: 12px; z-index: 3; transform: translateX(-50%); padding: 5px 11px; font-size: 13px; font-weight: 700; line-height: 1.3; color: #fff; border-radius: 999px; background: rgba(26,34,44,.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); white-space: nowrap; pointer-events: none; transition: opacity .18s ease; }
+.ba-tag--1 { left: calc(var(--h1) / 2); }
+.ba-tag--2 { left: calc((var(--h1) + var(--h2)) / 2); }
+.ba-tag--3 { left: calc((var(--h2) + 100%) / 2); background: rgba(0,119,197,.86); }
+.ba-tag.is-hidden { opacity: 0; }
+@media (max-width: 560px) { .ba-tag { top: 8px; padding: 4px 7px; font-size: 11px; } }
+.ba-line { position: absolute; top: 0; bottom: 0; left: var(--h1); width: 46px; margin-left: -23px; padding: 0; border: 0; background: transparent; color: inherit; z-index: 4; display: flex; align-items: center; justify-content: center; cursor: ew-resize; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.ba-line--2 { left: var(--h2); }
+.ba-line::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,.45); pointer-events: none; }
+.ba-knob { position: relative; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--char); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 14px rgba(0,0,0,.4); pointer-events: none; }
 .ba-knob svg { width: 24px; height: 24px; }
-.ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; z-index: 5; -webkit-appearance: none; appearance: none; background: transparent; }
-.ba-range::-webkit-slider-thumb { -webkit-appearance: none; width: 46px; height: 100%; }
-.ba-range::-moz-range-thumb { width: 46px; height: 100%; border: 0; }
+.ba-line:focus { outline: none; }
+.ba-line:focus-visible .ba-knob { box-shadow: 0 0 0 3px var(--blue), 0 3px 14px rgba(0,0,0,.4); }
+.ba.is-dragging .ba-line { cursor: grabbing; }
 .ba-hint { margin-top: 12px; font-size: 13.5px; color: var(--grey); text-align: center; }
 .ba-fig { margin: 0; }
 .ba-fig figcaption { margin-top: 12px; font-size: 14.5px; color: var(--char); line-height: 1.6; }
@@ -632,27 +638,35 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <div class="sec-head">
         <span class="eyebrow">Before · After</span>
         <h2 data-cd="sections.compare.title">전후 비교</h2>
-        <p class="sec-lead" data-cd="sections.compare.lead">사진을 좌우로 끌어 시공 전과 후를 비교해 보세요. 같은 자리, 같은 각도에서 촬영한 실제 현장입니다.</p>
+        <p class="sec-lead" data-cd="sections.compare.lead">두 손잡이를 좌우로 끌어 시공 전 · 백시멘트 제거 후 · 시공 후 세 단계를 비교해 보세요. 같은 자리에서 촬영한 실제 현장입니다.</p>
       </div>
       <div class="ba-panel">
         <figure class="ba-fig">
           <div class="ba" id="ba">
-            <img class="ba-img" src="img/sd-before-bath1.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="서동탄역 더샵 파크시티 욕실1 시공 전 — 짙은 회색 타일에 하얗게 바랜 기존 줄눈">
-            <div class="ba-after" aria-hidden="true">
-              <img class="ba-img" src="img/sd-after-bath1.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="서동탄역 더샵 파크시티 욕실1 시공 후 — 하얗게 바랜 기존 줄눈을 파내고 마페이 케라폭시로 다시 마감한 욕실 바닥">
+            <img class="ba-img" src="img/ba-after.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="시공 후 — 하얗게 바래 있던 기존 줄눈을 타일 두께 2/3 이상 파내고 마페이 케라폭시로 다시 마감한 욕실 바닥의 하얀 줄눈">
+            <div class="ba-layer ba-layer--prep" aria-hidden="true">
+              <img class="ba-img" src="img/ba-prep.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="백시멘트 제거 후 — 기존 줄눈과 백시멘트를 타일 두께 2/3 이상 깊게 파낸 상태">
             </div>
-            <span class="ba-tag ba-tag--b">시공 전</span>
-            <span class="ba-tag ba-tag--a">시공 후</span>
-            <div class="ba-line" aria-hidden="true">
-              <span class="ba-knob">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>
+            <div class="ba-layer ba-layer--before" aria-hidden="true">
+              <img class="ba-img" src="img/ba-before.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="시공 전 — 회색 300각 타일에 하얗게 바랜 기존 백시멘트 줄눈">
+            </div>
+            <span class="ba-tag ba-tag--1">시공 전</span>
+            <span class="ba-tag ba-tag--2">백시멘트 제거 후</span>
+            <span class="ba-tag ba-tag--3">시공 후</span>
+            <button type="button" class="ba-line ba-line--1" role="slider" aria-orientation="horizontal" aria-label="시공 전과 백시멘트 제거 후 경계 손잡이 — 좌우로 끌거나 방향키로 움직입니다" aria-valuemin="5" aria-valuemax="85" aria-valuenow="33">
+              <span class="ba-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>
               </span>
-            </div>
-            <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" step="1" aria-label="시공 전·후 비교 슬라이더 — 좌우로 움직여 전과 후를 비교합니다">
+            </button>
+            <button type="button" class="ba-line ba-line--2" role="slider" aria-orientation="horizontal" aria-label="백시멘트 제거 후와 시공 후 경계 손잡이 — 좌우로 끌거나 방향키로 움직입니다" aria-valuemin="15" aria-valuemax="95" aria-valuenow="67">
+              <span class="ba-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>
+              </span>
+            </button>
           </div>
-          <figcaption><strong>서동탄역 더샵 파크시티 · 욕실1 재시공</strong> — 하얗게 바래 있던 기존 줄눈을 전부 파내고 마페이 케라폭시로 다시 채웠습니다.</figcaption>
+          <figcaption><strong>실제 시공 현장 · 욕실 바닥</strong> — 시공 전 하얗게 바래 있던 기존 줄눈을 타일 두께 2/3 이상 깊게 파내고(백시멘트 제거 후), 마페이 케라폭시로 다시 마감했습니다.</figcaption>
         </figure>
-        <p class="ba-hint">← 사진을 좌우로 끌어 시공 전과 후를 비교해 보세요 →</p>
+        <p class="ba-hint">← 두 손잡이를 좌우로 끌어 시공 전 → 백시멘트 제거 후 → 시공 후를 비교해 보세요 →</p>
       </div>
     </div>
   </section>
@@ -4180,16 +4194,86 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 (function () {
   "use strict";
 
-  /* ── 전·후 비교 슬라이더 (기존 구조·동작 그대로) ── */
+  /* ── 3단계 전·후 비교 슬라이더 (시공 전 / 백시멘트 제거 후 / 시공 후) ── */
   var ba = document.getElementById("ba");
-  var range = document.getElementById("baRange");
-  function setPos(v) {
-    ba.style.setProperty("--pos", v + "%");
-    ba.classList.toggle("is-after", v >= 88);
-    ba.classList.toggle("is-before", v <= 12);
+  if (ba) {
+    var baHandles = [ba.querySelector(".ba-line--1"), ba.querySelector(".ba-line--2")];
+    var baTags = [ba.querySelector(".ba-tag--1"), ba.querySelector(".ba-tag--2"), ba.querySelector(".ba-tag--3")];
+    var baH1 = 33, baH2 = 67, baActive = 0;
+    var BA_EDGE = 5, BA_GAP = 10;
+    function baRender() {
+      ba.style.setProperty("--h1", baH1 + "%");
+      ba.style.setProperty("--h2", baH2 + "%");
+      baHandles[0].setAttribute("aria-valuenow", String(Math.round(baH1)));
+      baHandles[1].setAttribute("aria-valuenow", String(Math.round(baH2)));
+      var w = ba.clientWidth || 1;
+      baTags[0].classList.toggle("is-hidden", baH1 * w / 100 < 64);
+      baTags[1].classList.toggle("is-hidden", (baH2 - baH1) * w / 100 < 98);
+      baTags[2].classList.toggle("is-hidden", (100 - baH2) * w / 100 < 64);
+    }
+    function baSet(which, v) {
+      if (v < 0) v = 0; else if (v > 100) v = 100;
+      if (which === 1) baH1 = Math.max(BA_EDGE, Math.min(v, baH2 - BA_GAP));
+      else baH2 = Math.min(100 - BA_EDGE, Math.max(v, baH1 + BA_GAP));
+      baRender();
+    }
+    function baPercent(clientX) {
+      var r = ba.getBoundingClientRect();
+      return r.width ? ((clientX - r.left) / r.width) * 100 : 0;
+    }
+    baHandles.forEach(function (el, i) {
+      var which = i + 1;
+      el.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        baActive = which;
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        ba.classList.add("is-dragging");
+        e.preventDefault();
+        try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
+      });
+      el.addEventListener("pointermove", function (e) {
+        if (baActive !== which) return;
+        baSet(which, baPercent(e.clientX));
+      });
+      function baEnd() {
+        if (baActive !== which) return;
+        baActive = 0;
+        ba.classList.remove("is-dragging");
+      }
+      el.addEventListener("pointerup", baEnd);
+      el.addEventListener("pointercancel", baEnd);
+      el.addEventListener("lostpointercapture", baEnd);
+      el.addEventListener("keydown", function (e) {
+        var v = which === 1 ? baH1 : baH2;
+        var step = e.shiftKey ? 5 : 2;
+        var nv;
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") nv = v - step;
+        else if (e.key === "ArrowRight" || e.key === "ArrowUp") nv = v + step;
+        else if (e.key === "Home") nv = which === 1 ? BA_EDGE : 0;
+        else if (e.key === "End") nv = 100;
+        else return;
+        e.preventDefault();
+        baSet(which, nv);
+      });
+    });
+    ba.addEventListener("pointerdown", function (e) {
+      if (e.target && e.target.closest && e.target.closest(".ba-line")) return;
+      var x0 = e.clientX, y0 = e.clientY, id = e.pointerId;
+      function onUp(ev) {
+        if (ev.pointerId !== id) return;
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        if (Math.abs(ev.clientX - x0) > 8 || Math.abs(ev.clientY - y0) > 8) return;
+        var v = baPercent(ev.clientX);
+        baSet(Math.abs(v - baH1) <= Math.abs(v - baH2) ? 1 : 2, v);
+      }
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    });
+    if (window.ResizeObserver) { new window.ResizeObserver(baRender).observe(ba); }
+    window.addEventListener("resize", baRender);
+    baRender();
   }
-  range.addEventListener("input", function () { setPos(Number(range.value)); });
-  setPos(50);
 
   /* ── 현장 카드 탭 + 지역 필터 ── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".site-grid [role='tab']"));
