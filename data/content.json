@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 2,
+    "version": 3,
     "updatedAt": "2026-12-20"
   },
   "business": {
@@ -31,7 +31,7 @@
         "value": "하루 한 집"
       },
       {
-        "label": "작업 주제",
+        "label": "작업 주체",
         "value": "대표 직접 시공"
       },
       {
