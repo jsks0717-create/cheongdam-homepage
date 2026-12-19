@@ -355,6 +355,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .filter-btn[aria-pressed="true"] { background: var(--char); border-color: var(--char); color: #fff; }
 .filter-btn[aria-pressed="true"] span { color: rgba(255,255,255,.72); }
 .filter-note { margin-top: 10px; font-size: 12.5px; color: var(--grey); line-height: 1.55; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; }
+.pager-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 42px; height: 42px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 14px; font-weight: 700; line-height: 1; color: var(--char); cursor: pointer; font-variant-numeric: tabular-nums; transition: background-color .12s ease, color .12s ease, border-color .12s ease; }
+.pager-btn--nav { padding: 0 16px; }
+.pager-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); background: var(--tint); }
+.pager-btn[aria-current="page"] { background: var(--blue); border-color: var(--blue); color: var(--white); cursor: default; }
+.pager-btn[aria-current="page"]:hover { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.pager-btn:disabled { background: var(--mist); border-color: var(--line); color: var(--grey); opacity: .55; cursor: default; }
 .site-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 760px) { .site-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
 @media (min-width: 1080px) { .site-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -1351,6 +1358,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223294179069" target="_blank" rel="noopener" aria-label="평창 진부 웰라움 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
       </div>
+
+      <nav class="pager" id="workPager" aria-label="시공 사례 페이지 이동"></nav>
 
       <div class="stage">
         <div class="panel" id="panel-hs" role="tabpanel" aria-labelledby="tab-hs" hidden>
@@ -5872,12 +5881,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     baRender();
   }
 
-  /* ── 현장 카드 탭 + 지역 필터 ── */
+  /* ── 현장 카드 탭 + 지역 필터 + 페이지네이션(10개씩) ── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".site-grid [role='tab']"));
   var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
   var cards = tabs.map(function (t) { return t.closest(".site-card"); });
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var workGrid = document.querySelector(".site-grid");
+  var regionFilter = document.querySelector(".region-filter");
+  var workPager = document.getElementById("workPager");
+  var PER_PAGE = 10;
   var current = 0;
+  var currentRegion = "all";
+  var currentPage = 1;
   tabs.forEach(function (t, j) {
     if (t.getAttribute("aria-selected") === "true") current = j;
   });
@@ -5916,21 +5931,83 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       tabs[ni].focus();
     });
   });
+  function matchedIndexes(region) {
+    var out = [];
+    cards.forEach(function (c, j) {
+      if (c && (region === "all" || c.getAttribute("data-region") === region)) out.push(j);
+    });
+    return out;
+  }
+  function scrollToWorkList() {
+    var target = regionFilter || workGrid;
+    if (!target) return;
+    var head = document.querySelector(".site-head");
+    var offset = (head ? head.offsetHeight : 64) + 12;
+    var top = target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - offset;
+    if (top < 0) top = 0;
+    try { window.scrollTo({ top: top, behavior: "smooth" }); }
+    catch (err) { window.scrollTo(0, top); }
+  }
+  function renderPager(totalPages) {
+    if (!workPager) return;
+    while (workPager.firstChild) workPager.removeChild(workPager.firstChild);
+    function addBtn(label, aria, page, isCurrent, isDisabled, nav) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pager-btn" + (nav ? " pager-btn--nav" : "");
+      b.textContent = label;
+      if (aria) b.setAttribute("aria-label", aria);
+      if (isCurrent) b.setAttribute("aria-current", "page");
+      if (isDisabled) {
+        b.disabled = true;
+      } else {
+        b.addEventListener("click", function () { goToPage(page, true); });
+      }
+      workPager.appendChild(b);
+    }
+    addBtn("‹ 이전", "이전 페이지", currentPage - 1, false, currentPage <= 1, true);
+    for (var n = 1; n <= totalPages; n++) {
+      addBtn(String(n), n + "페이지", n, n === currentPage, false, false);
+    }
+    addBtn("다음 ›", "다음 페이지", currentPage + 1, false, currentPage >= totalPages, true);
+  }
+  function applyView(scroll) {
+    var matched = matchedIndexes(currentRegion);
+    var totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+    var start = (currentPage - 1) * PER_PAGE;
+    var pageSet = matched.slice(start, start + PER_PAGE);
+    cards.forEach(function (c, j) {
+      if (!c) return;
+      c.hidden = pageSet.indexOf(j) < 0;
+    });
+    renderPager(totalPages);
+    if (pageSet.length && pageSet.indexOf(current) < 0) selectTab(pageSet[0]);
+    if (scroll) scrollToWorkList();
+  }
+  function goToPage(page, scroll) {
+    var totalPages = Math.max(1, Math.ceil(matchedIndexes(currentRegion).length / PER_PAGE));
+    var next = Math.max(1, Math.min(totalPages, page));
+    if (next !== currentPage) {
+      currentPage = next;
+      applyView(false);
+    }
+    if (scroll) scrollToWorkList();
+  }
   function applyFilter(region) {
     filterBtns.forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-region") === region ? "true" : "false");
     });
-    cards.forEach(function (c) {
-      if (!c) return;
-      c.hidden = !(region === "all" || c.getAttribute("data-region") === region);
-    });
-    var vis = visibleTabIndexes();
-    if (vis.length && vis.indexOf(current) < 0) selectTab(vis[0]);
+    currentRegion = region;
+    currentPage = 1;
+    applyView(false);
   }
   filterBtns.forEach(function (b) {
     b.addEventListener("click", function () { applyFilter(b.getAttribute("data-region")); });
   });
   selectTab(current);
+  applyView(false);
 
   /* ── 사진 라이트박스 ── */
   var lb = document.getElementById("lightbox");
