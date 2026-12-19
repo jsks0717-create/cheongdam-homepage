@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>청담컴퍼니 | 홈페이지 관리자</title>
+<style>
+  :root {
+    --white: #FFFFFF;
+    --mist: #F3F7FB;
+    --char: #1A222C;
+    --char-2: #3F4A58;
+    --grey: #787878;
+    --blue: #0077C5;
+    --blue-dark: #005F9E;
+    --line: #DCE5EE;
+    --red: #C0392B;
+    --green: #1E7B45;
+    --radius: 10px;
+    --shadow: 0 8px 24px rgba(26, 34, 44, .06);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--mist);
+    color: var(--char);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    padding-bottom: 140px;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  /* ── 상단 바 ── */
+  .top {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255, 255, 255, .96);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-in { max-width: 980px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo-mark {
+    width: 38px; height: 38px; border-radius: 10px; flex: none;
+    background: var(--blue); color: #fff; font-weight: 800; font-size: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .brand strong { display: block; font-size: 16px; line-height: 1.2; letter-spacing: -.01em; }
+  .brand span { display: block; font-size: 12px; color: var(--grey); font-weight: 600; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+
+  /* ── 버튼 ── */
+  .primary-btn, .ghost-btn, .danger-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 16px; border-radius: 8px;
+    font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none;
+    border: 1px solid transparent; transition: background-color .12s ease, border-color .12s ease, color .12s ease, opacity .12s ease;
+    white-space: nowrap;
+  }
+  .primary-btn { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .primary-btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+  .primary-btn:disabled { opacity: .55; cursor: default; }
+  .ghost-btn { background: #fff; color: var(--char); border-color: var(--char); }
+  .ghost-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .ghost-btn:disabled { opacity: .45; cursor: default; }
+  .ghost-btn:disabled:hover { border-color: var(--char); color: var(--char); }
+  .danger-btn { background: transparent; color: var(--red); border-color: transparent; min-height: 36px; padding: 0 8px; font-size: 13px; }
+  .danger-btn:hover { background: #FDECEA; }
+  .wide { width: 100%; }
+  .small-btn { min-height: 36px; font-size: 13px; padding: 0 12px; }
+
+  /* ── 레이아웃 ── */
+  .page { max-width: 980px; margin: 0 auto; padding: 16px 16px 24px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  h1 { margin: 0 0 8px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  h2 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+  .lead { margin: 0 0 14px; font-size: 14px; color: var(--char-2); line-height: 1.7; }
+  .note { margin: 14px 0 0; font-size: 12.5px; color: var(--grey); line-height: 1.65; }
+  .guide { margin: 0 0 18px; padding: 12px 14px 12px 30px; background: var(--mist); border-radius: 8px; font-size: 13px; line-height: 1.75; color: var(--char-2); }
+  .guide li + li { margin-top: 2px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: var(--mist); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; word-break: break-all; }
+  .guide code { background: #fff; }
+
+  /* ── 폼 ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field { display: grid; gap: 5px; margin-bottom: 14px; min-width: 0; }
+  .field > label { font-size: 13px; font-weight: 800; color: var(--char); }
+  .field input[type="text"], .field input[type="password"], .field input[type="tel"], .field input[type="url"], .field textarea {
+    width: 100%; min-height: 46px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    font-size: 16px; line-height: 1.5; color: var(--char);
+    transition: border-color .12s ease, box-shadow .12s ease;
+  }
+  .field textarea { min-height: 84px; resize: vertical; line-height: 1.6; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 119, 197, .14); }
+  .field input::placeholder, .field textarea::placeholder { color: #9AA6B2; }
+  .hint { margin: 0; font-size: 12.5px; color: var(--grey); line-height: 1.55; }
+  .form-msg { min-height: 1.5em; margin: 4px 0 10px; font-size: 13.5px; font-weight: 700; color: var(--red); line-height: 1.55; white-space: pre-wrap; }
+  .form-msg.ok { color: var(--green); }
+
+  /* ── 상태 카드 ── */
+  .status-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding: 14px 16px; box-shadow: none; }
+  .status-card strong { display: block; font-size: 14px; font-weight: 800; }
+  .status-card .sub { display: block; font-size: 12.5px; color: var(--grey); }
+  .status-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* ── 탭 ── */
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: none; min-height: 42px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; color: var(--char);
+    font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    transition: background-color .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .tab:hover { border-color: var(--blue); }
+  .tab[aria-selected="true"] { background: var(--char); border-color: var(--char); color: #fff; }
+
+  /* ── 패널 ── */
+  .panel { margin-bottom: 14px; }
+  .panel-title { margin: 0 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+  .panel-lead { margin: 0 0 16px; font-size: 13.5px; color: var(--char-2); line-height: 1.65; }
+  .sub-head { margin: 22px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 800; color: var(--char); }
+  .group { border: 1px solid var(--line); border-radius: 8px; padding: 0 14px 4px; margin-bottom: 12px; background: #fff; }
+  .group > summary { cursor: pointer; list-style: none; padding: 14px 24px 14px 0; font-size: 14.5px; font-weight: 800; position: relative; }
+  .group > summary::-webkit-details-marker { display: none; }
+  .group > summary::after { content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 700; color: var(--grey); }
+  .group[open] > summary::after { content: "–"; }
+  .group[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .group-sub { margin: 14px 0 8px; font-size: 13px; font-weight: 800; color: var(--char-2); }
+  .group-sub:first-of-type { margin-top: 4px; }
+  .facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-bottom: 10px; }
+  .facts-grid .fact-label { grid-column: 1 / -1; font-size: 12.5px; font-weight: 800; color: var(--char-2); margin-top: 4px; }
+
+  /* ── 동적 행 ── */
+  .rows { display: grid; gap: 12px; margin-bottom: 14px; }
+  .row-card { background: var(--mist); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px 2px; }
+  .row-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .row-title { font-size: 13px; font-weight: 800; color: var(--char-2); }
+  .rows-empty { padding: 16px; text-align: center; font-size: 13px; color: var(--grey); border: 1px dashed var(--line); border-radius: 8px; }
+  .add-btn { width: 100%; border-style: dashed; }
+
+  /* ── 미리보기 ── */
+  .preview-box { margin-top: 18px; padding: 14px 16px; background: var(--char); color: #fff; border-radius: 8px; }
+  .preview-title { display: block; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: rgba(255, 255, 255, .68); margin-bottom: 6px; }
+  .preview-box pre { margin: 0; font-family: inherit; font-size: 14px; line-height: 1.65; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+
+  /* ── 저장 바 ── */
+  .save-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(255, 255, 255, .97);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+  .save-bar-in { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .save-state { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 240px; font-size: 13px; font-weight: 700; color: var(--char-2); }
+  .save-state .msg { min-width: 0; line-height: 1.45; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); flex: none; }
+  .dot.on { background: var(--blue); }
+  .save-state.is-error .msg { color: var(--red); }
+  .save-state.is-ok .msg { color: var(--green); }
+  .save-btns { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; justify-content: flex-end; }
+  .save-btns .primary-btn { flex: 1 1 auto; }
+
+  .result-box { margin-top: 14px; padding: 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  .result-box p { margin: 0 0 10px; font-size: 14px; font-weight: 800; line-height: 1.6; }
+  .result-box.ok { background: #EAF6EE; border-color: #B7E0C4; }
+  .result-box.ok p { color: var(--green); }
+  .result-box.err { background: #FDECEA; border-color: #F3B9B2; }
+  .result-box.err p { color: var(--red); }
+
+  .foot-note { margin: 24px 0 0; text-align: center; font-size: 12px; color: var(--grey); }
+
+  @media (max-width: 600px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .card { padding: 16px; }
+    .panel { padding: 16px 14px; }
+    .brand span { display: none; }
+    .top-in { padding: 8px 12px; }
+    .page { padding: 12px 10px 20px; }
+    .save-btns .primary-btn { font-size: 13.5px; padding: 0 12px; }
+    .facts-grid { grid-template-columns: 1fr; }
+    .facts-grid .fact-label { margin-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="logo-mark" aria-hidden="true">청</span>
+      <div>
+        <strong>청담컴퍼니</strong>
+        <span>홈페이지 관리자</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="ghost-btn small-btn" id="homeLink" href="index.html" target="_blank" rel="noopener">홈페이지 보기 ↗</a>
+      <button class="ghost-btn small-btn" id="logoutBtn" type="button" hidden>로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ── 로그인 ── -->
+  <section id="viewLogin" class="card login-card" aria-labelledby="loginTitle">
+    <h1 id="loginTitle">관리자 연결</h1>
+    <p class="lead">홈페이지 내용을 바꾸려면 GitHub 토큰이 필요합니다. 토큰은 <strong>이 브라우저(localStorage)</strong>에만 저장되고, GitHub API(<code>api.github.com</code>)에만 사용됩니다. 홈페이지 소스코드에는 토큰이 들어가지 않습니다.</p>
+    <ol class="guide">
+      <li>GitHub에서 <strong>Fine-grained personal access token</strong>을 만듭니다.</li>
+      <li>Repository access에서 <code>jsks0717-create/cheongdam-homepage</code> 저장소를 선택합니다.</li>
+      <li>Permissions → Contents를 <strong>Read and write</strong>로 설정해 저장합니다.</li>
+      <li>만든 토큰을 아래 칸에 붙여넣고 연결합니다.</li>
+    </ol>
+    <form id="loginForm" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="tokenInput">GitHub Personal Access Token</label>
+        <input id="tokenInput" type="password" name="token" placeholder="github_pat_..." autocomplete="off" spellcheck="false" autocapitalize="off" required>
+        <p class="hint">입력한 토큰은 화면에 표시되지 않습니다. 이 기기에서만 저장됩니다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="repoInput">저장소 (owner/repo)</label>
+          <input id="repoInput" type="text" name="repo" placeholder="jsks0717-create/cheongdam-homepage" value="jsks0717-create/cheongdam-homepage" autocomplete="off" spellcheck="false" autocapitalize="off" required>
+        </div>
+        <div class="field">
+          <label for="branchInput">브랜치</label>
+          <input id="branchInput" type="text" name="branch" placeholder="main" value="main" autocomplete="off" spellcheck="false" autocapitalize="off" required>
+        </div>
+      </div>
+      <p class="form-msg" id="loginMsg" role="alert" aria-live="polite"></p>
+      <button class="primary-btn wide" id="loginBtn" type="submit">연결하고 내용 불러오기</button>
+      <button class="ghost-btn wide" id="backBtn" type="button" hidden style="margin-top:8px">← 편집 화면으로 돌아가기</button>
+    </form>
+    <p class="note">※ cheongdamcompany.kr이 GitHub Pages 저장소 <code>jsks0717-create/cheongdam-homepage</code>의 <code>main</code> 브랜치와 연결되어 있어야 합니다. 저장소가 다르면 이 화면에서 바꿀 수 있습니다. 공용 기기에서는 작업 후 꼭 <strong>로그아웃</strong>해 주세요.</p>
+  </section>
+
+  <!-- ── 편집 화면 ── -->
+  <section id="viewEditor" hidden aria-label="홈페이지 내용 편집">
+    <div class="status-card card">
+      <div>
+        <strong id="fileInfo">data/content.json</strong>
+        <span class="sub" id="loadInfo"></span>
+      </div>
+      <div class="status-actions">
+        <button class="ghost-btn small-btn" id="reloadBtn" type="button">최신 내용 다시 불러오기</button>
+        <button class="ghost-btn small-btn" id="changeTokenBtn" type="button">토큰 변경</button>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="편집 항목">
+      <button class="tab" type="button" role="tab" id="tab-basic" aria-controls="panel-basic" aria-selected="true" tabindex="0">① 기본정보·연락처</button>
+      <button class="tab" type="button" role="tab" id="tab-hero" aria-controls="panel-hero" aria-selected="false" tabindex="-1">② 히어로·소개 문구</button>
+      <button class="tab" type="button" role="tab" id="tab-cost" aria-controls="panel-cost" aria-selected="false" tabindex="-1">③ 공간별 단가표</button>
+      <button class="tab" type="button" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">④ FAQ</button>
+      <button class="tab" type="button" role="tab" id="tab-quote" aria-controls="panel-quote" aria-selected="false" tabindex="-1">⑤ 견적 문자 템플릿</button>
+    </nav>
+
+    <form id="editForm" autocomplete="off" novalidate>
+
+      <!-- ① 기본정보·연락처 -->
+      <section class="panel card" id="panel-basic" role="tabpanel" aria-labelledby="tab-basic">
+        <h2 class="panel-title">기본정보 · 연락처 · 링크</h2>
+        <p class="panel-lead">홈페이지 아래쪽 정보와 상담 버튼에 표시됩니다. 전화번호를 바꾸면 전화·문자 링크도 함께 바뀝니다.</p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-company">회사명</label>
+            <input id="f-company" data-field="business.companyName" type="text">
+          </div>
+          <div class="field">
+            <label for="f-owner">대표자명</label>
+            <input id="f-owner" data-field="business.ownerName" type="text">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-phone">연락처</label>
+            <input id="f-phone" data-field="business.phone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+          </div>
+          <div class="field">
+            <label for="f-hours">영업시간</label>
+            <input id="f-hours" data-field="business.businessHours" type="text">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-bizno">사업자등록번호</label>
+            <input id="f-bizno" data-field="business.businessNumber" type="text" placeholder="비워두면 '확인 후 입력' 표시">
+            <p class="hint">확인되면 번호를 입력하세요. 비워두면 홈페이지에 “확인 후 입력” 안내가 보입니다.</p>
+          </div>
+          <div class="field">
+            <label for="f-as">A/S 보증 기준</label>
+            <input id="f-as" data-field="business.asWarranty" type="text" placeholder="비워두면 '확인 후 입력' 표시">
+            <p class="hint">예: 시공 후 1년 무상 A/S</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-area">시공 지역 문구</label>
+          <input id="f-area" data-field="business.serviceArea" type="text">
+        </div>
+
+        <h3 class="sub-head">상담 링크</h3>
+        <div class="field">
+          <label for="f-kakao">카카오톡 오픈채팅 링크</label>
+          <input id="f-kakao" data-field="business.kakaoLink" data-url="1" type="url" inputmode="url" placeholder="https://open.kakao.com/o/..." spellcheck="false" autocapitalize="off">
+          <p class="hint">https://로 시작하는 주소만 반영됩니다. 비워두면 홈페이지에 “링크 준비 중”으로 표시됩니다.</p>
+        </div>
+        <div class="field">
+          <label for="f-talk">네이버 톡톡 링크</label>
+          <input id="f-talk" data-field="business.naverTalkLink" data-url="1" type="url" inputmode="url" placeholder="https://talk.naver.com/..." spellcheck="false" autocapitalize="off">
+          <p class="hint">https://로 시작하는 주소만 반영됩니다. 비워두면 “링크 준비 중”으로 표시됩니다.</p>
+        </div>
+        <div class="field">
+          <label for="f-blog">네이버 블로그 주소</label>
+          <input id="f-blog" data-field="business.naverBlogUrl" data-url="1" type="url" inputmode="url" placeholder="https://m.blog.naver.com/..." spellcheck="false" autocapitalize="off">
+        </div>
+      </section>
+
+      <!-- ② 히어로·소개 문구 -->
+      <section class="panel card" id="panel-hero" role="tabpanel" aria-labelledby="tab-hero" hidden>
+        <h2 class="panel-title">메인 히어로 · 소개 문구</h2>
+        <p class="panel-lead">맨 위 첫 화면과 각 섹션의 제목·설명을 바꿉니다. 제목 칸에서 줄을 바꾸면 홈페이지에서도 그 자리에서 줄이 바뀝니다.</p>
+
+        <div class="group">
+          <div style="padding-top:14px">
+            <div class="field">
+              <label for="f-hero-pill">히어로 상단 띠 문구</label>
+              <input id="f-hero-pill" data-field="hero.pill" type="text">
+            </div>
+            <div class="field">
+              <label for="f-hero-slogan">메인 슬로건</label>
+              <input id="f-hero-slogan" data-field="hero.slogan" type="text">
+            </div>
+            <div class="field">
+              <label for="f-hero-key">부제목 (핵심 문구)</label>
+              <textarea id="f-hero-key" data-field="hero.titleKey" rows="2"></textarea>
+            </div>
+            <div class="field">
+              <label for="f-hero-lead">소개 문단</label>
+              <textarea id="f-hero-lead" data-field="hero.lead" rows="3"></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-hero-btnsms">문자 버튼 문구</label>
+                <input id="f-hero-btnsms" data-field="hero.btnSms" type="text">
+              </div>
+              <div class="field">
+                <label for="f-hero-btncall">전화 버튼 문구</label>
+                <input id="f-hero-btncall" data-field="hero.btnCall" type="text">
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-hero-btnkakao">카카오톡·톡톡 버튼 문구</label>
+              <input id="f-hero-btnkakao" data-field="hero.btnKakao" type="text">
+            </div>
+
+            <p class="group-sub">히어로 아래 3가지 약속</p>
+            <div class="facts-grid">
+              <span class="fact-label">1번째</span>
+              <div class="field"><label for="f-fact0l">작은 제목</label><input id="f-fact0l" data-field="hero.facts.0.label" type="text"></div>
+              <div class="field"><label for="f-fact0v">큰 문구</label><input id="f-fact0v" data-field="hero.facts.0.value" type="text"></div>
+              <span class="fact-label">2번째</span>
+              <div class="field"><label for="f-fact1l">작은 제목</label><input id="f-fact1l" data-field="hero.facts.1.label" type="text"></div>
+              <div class="field"><label for="f-fact1v">큰 문구</label><input id="f-fact1v" data-field="hero.facts.1.value" type="text"></div>
+              <span class="fact-label">3번째</span>
+              <div class="field"><label for="f-fact2l">작은 제목</label><input id="f-fact2l" data-field="hero.facts.2.label" type="text"></div>
+              <div class="field"><label for="f-fact2v">큰 문구</label><input id="f-fact2v" data-field="hero.facts.2.value" type="text"></div>
+            </div>
+          </div>
+        </div>
+
+        <details class="group" open>
+          <summary>3대 원칙 (핵심 기준)</summary>
+          <div class="field">
+            <label for="f-pr-eb">영문 작은 제목</label>
+            <input id="f-pr-eb" data-field="sections.principles.eyebrow" type="text">
+          </div>
+          <div class="field">
+            <label for="f-pr-title">섹션 제목</label>
+            <textarea id="f-pr-title" data-field="sections.principles.title" rows="2"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-pr-lead">섹션 설명</label>
+            <textarea id="f-pr-lead" data-field="sections.principles.lead" rows="2"></textarea>
+          </div>
+          <div class="group" style="border-style:dashed;margin-top:14px">
+            <div style="padding-top:12px">
+              <p class="group-sub" style="margin-top:0">원칙 1</p>
+              <div class="grid-2">
+                <div class="field"><label for="f-pc0t">태그</label><input id="f-pc0t" data-field="sections.principles.cards.0.tag" type="text"></div>
+                <div class="field"><label for="f-pc0h">제목</label><input id="f-pc0h" data-field="sections.principles.cards.0.title" type="text"></div>
+              </div>
+              <div class="field"><label for="f-pc0d">설명</label><textarea id="f-pc0d" data-field="sections.principles.cards.0.desc" rows="2"></textarea></div>
+              <p class="group-sub">원칙 2</p>
+              <div class="grid-2">
+                <div class="field"><label for="f-pc1t">태그</label><input id="f-pc1t" data-field="sections.principles.cards.1.tag" type="text"></div>
+                <div class="field"><label for="f-pc1h">제목</label><input id="f-pc1h" data-field="sections.principles.cards.1.title" type="text"></div>
+              </div>
+              <div class="field"><label for="f-pc1d">설명</label><textarea id="f-pc1d" data-field="sections.principles.cards.1.desc" rows="2"></textarea></div>
+              <p class="group-sub">원칙 3</p>
+              <div class="grid-2">
+                <div class="field"><label for="f-pc2t">태그</label><input id="f-pc2t" data-field="sections.principles.cards.2.tag" type="text"></div>
+                <div class="field"><label for="f-pc2h">제목</label><input id="f-pc2h" data-field="sections.principles.cards.2.title" type="text"></div>
+              </div>
+              <div class="field"><label for="f-pc2d">설명</label><textarea id="f-pc2d" data-field="sections.principles.cards.2.desc" rows="2"></textarea></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary>전후 비교</summary>
+          <div class="field"><label for="f-cmp-title">섹션 제목</label><input id="f-cmp-title" data-field="sections.compare.title" type="text"></div>
+          <div class="field"><label for="f-cmp-lead">섹션 설명</label><textarea id="f-cmp-lead" data-field="sections.compare.lead" rows="2"></textarea></div>
+        </details>
+
+        <details class="group">
+          <summary>시공 사례</summary>
+          <div class="field"><label for="f-work-title">섹션 제목</label><input id="f-work-title" data-field="sections.work.title" type="text"></div>
+          <div class="field"><label for="f-work-lead">섹션 설명</label><textarea id="f-work-lead" data-field="sections.work.lead" rows="3"></textarea></div>
+        </details>
+
+        <details class="group">
+          <summary>소재 비교</summary>
+          <div class="field"><label for="f-mat-title">섹션 제목</label><input id="f-mat-title" data-field="sections.materials.title" type="text"></div>
+          <div class="field"><label for="f-mat-lead">섹션 설명</label><textarea id="f-mat-lead" data-field="sections.materials.lead" rows="2"></textarea></div>
+        </details>
+
+        <details class="group">
+          <summary>비용 기준</summary>
+          <div class="field"><label for="f-cost-title">섹션 제목</label><input id="f-cost-title" data-field="sections.cost.title" type="text"></div>
+          <div class="field"><label for="f-cost-lead">섹션 설명</label><textarea id="f-cost-lead" data-field="sections.cost.lead" rows="2"></textarea></div>
+          <div class="field"><label for="f-cost-note">표 아래 안내 문구</label><textarea id="f-cost-note" data-field="sections.cost.note" rows="3"></textarea></div>
+        </details>
+
+        <details class="group">
+          <summary>시공 절차 4단계</summary>
+          <div class="field"><label for="f-proc-title">섹션 제목</label><input id="f-proc-title" data-field="sections.process.title" type="text"></div>
+          <div class="field"><label for="f-proc-lead">섹션 설명</label><textarea id="f-proc-lead" data-field="sections.process.lead" rows="2"></textarea></div>
+        </details>
+
+        <details class="group">
+          <summary>자주 묻는 질문 · 문자 견적 양식</summary>
+          <div class="field"><label for="f-faq-eb">FAQ 영문 작은 제목</label><input id="f-faq-eb" data-field="sections.faq.eyebrow" type="text"></div>
+          <div class="field"><label for="f-faq-title">FAQ 섹션 제목</label><input id="f-faq-title" data-field="sections.faq.title" type="text"></div>
+          <div class="field"><label for="f-quote-title">문자 견적 섹션 제목</label><input id="f-quote-title" data-field="sections.quote.title" type="text"></div>
+          <div class="field"><label for="f-quote-lead">문자 견적 섹션 설명</label><textarea id="f-quote-lead" data-field="sections.quote.lead" rows="3"></textarea></div>
+        </details>
+      </section>
+
+      <!-- ③ 공간별 단가표 -->
+      <section class="panel card" id="panel-cost" role="tabpanel" aria-labelledby="tab-cost" hidden>
+        <h2 class="panel-title">공간별 비용 기준표 (단가표)</h2>
+        <p class="panel-lead">홈페이지 ‘비용 기준’ 표에 그대로 표시됩니다. 금액이 정해지면 <strong>가격/기준</strong> 칸의 “확정 단가 준비 중”을 금액으로 바꿔 주세요. 비고는 가격 아래 작은 글씨로 보입니다.</p>
+        <p class="hint" style="margin-bottom:14px">※ 비용 기준표의 ‘표 아래 안내 문구’는 ② 히어로·소개 문구 → 비용 기준에서 고칠 수 있습니다.</p>
+        <div id="costRows" class="rows"></div>
+        <button type="button" class="ghost-btn add-btn" id="addCostRow">+ 단가표 행 추가</button>
+      </section>
+
+      <!-- ④ FAQ -->
+      <section class="panel card" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+        <h2 class="panel-title">자주 묻는 질문 (FAQ)</h2>
+        <p class="panel-lead">질문과 답변을 모두 채운 항목만 홈페이지에 표시됩니다. 순서는 이 화면의 순서와 같습니다.</p>
+        <p class="hint" style="margin-bottom:14px">※ 답변에 전화번호를 적었다면 ① 기본정보·연락처의 연락처와 같은지 확인해 주세요. (FAQ 문구는 저장한 그대로 표시됩니다.)</p>
+        <div id="faqRows" class="rows"></div>
+        <button type="button" class="ghost-btn add-btn" id="addFaq">+ FAQ 추가</button>
+      </section>
+
+      <!-- ⑤ 견적 문자 템플릿 -->
+      <section class="panel card" id="panel-quote" role="tabpanel" aria-labelledby="tab-quote" hidden>
+        <h2 class="panel-title">견적 문자 템플릿</h2>
+        <p class="panel-lead">홈페이지 ‘문자 견적 양식’에서 손님이 문자를 만들 때 쓰이는 기본 문구입니다. ‘문자 견적’ 버튼의 기본 문자 내용도 이 문구를 따릅니다.</p>
+        <div class="field">
+          <label for="f-qs-intro">첫 인사 문장</label>
+          <textarea id="f-qs-intro" data-field="quoteSms.intro" rows="2"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-qs-aptl">아파트명 항목 이름</label>
+            <input id="f-qs-aptl" data-field="quoteSms.aptLabel" type="text">
+          </div>
+          <div class="field">
+            <label for="f-qs-aptp">아파트명 빈칸 안내</label>
+            <input id="f-qs-aptp" data-field="quoteSms.aptPlaceholder" type="text">
+          </div>
+          <div class="field">
+            <label for="f-qs-areal">시공구역 항목 이름</label>
+            <input id="f-qs-areal" data-field="quoteSms.areaLabel" type="text">
+          </div>
+          <div class="field">
+            <label for="f-qs-areap">시공구역 빈칸 안내</label>
+            <input id="f-qs-areap" data-field="quoteSms.areaPlaceholder" type="text">
+          </div>
+          <div class="field">
+            <label for="f-qs-datel">희망일 항목 이름</label>
+            <input id="f-qs-datel" data-field="quoteSms.dateLabel" type="text">
+          </div>
+          <div class="field">
+            <label for="f-qs-datep">희망일 빈칸 안내</label>
+            <input id="f-qs-datep" data-field="quoteSms.datePlaceholder" type="text">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-qs-closing">마무리 문장</label>
+          <textarea id="f-qs-closing" data-field="quoteSms.closing" rows="2"></textarea>
+        </div>
+        <div class="preview-box">
+          <span class="preview-title">기본 양식 미리보기</span>
+          <pre id="quotePreview"></pre>
+        </div>
+      </section>
+
+    </form>
+
+    <div class="result-box" id="resultBox" hidden></div>
+    <p class="foot-note">© 2026 청담컴퍼니 · 관리자 페이지 (검색엔진에 노출되지 않습니다)</p>
+  </section>
+</main>
+
+<!-- 하단 고정 저장 바 -->
+<div class="save-bar" id="saveBar" hidden>
+  <div class="save-bar-in">
+    <div class="save-state" id="saveState">
+      <span class="dot" id="dirtyDot" aria-hidden="true"></span>
+      <span class="msg" id="saveMsg" role="status" aria-live="polite">불러온 내용을 편집할 수 있습니다.</span>
+    </div>
+    <div class="save-btns">
+      <button type="button" class="ghost-btn" id="resetBtn" disabled>되돌리기</button>
+      <button type="button" class="primary-btn" id="saveBtn">변경사항 홈페이지에 바로 반영하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "cheongdam_admin_v1";
+  var DEFAULT_REPO = "jsks0717-create/cheongdam-homepage";
+  var DEFAULT_BRANCH = "main";
+  var API = "https://api.github.com";
+  var FILE_PATH = "data/content.json";
+  var COMMIT_MSG = "Update homepage content via admin";
+  var LIVE_URL = "https://cheongdamcompany.kr/";
+
+  var state = {
+    token: "",
+    repo: DEFAULT_REPO,
+    branch: DEFAULT_BRANCH,
+    sha: null,
+    loaded: null,
+    dirty: false,
+    saving: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+  function getPath(obj, path) {
+    var parts = String(path).split(".");
+    var cur = obj;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur === null || typeof cur !== "object") return undefined;
+      cur = cur[parts[i]];
+    }
+    return cur;
+  }
+  function setPath(obj, path, value) {
+    var parts = String(path).split(".");
+    var cur = obj;
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (cur[parts[i]] === null || typeof cur[parts[i]] !== "object") cur[parts[i]] = {};
+      cur = cur[parts[i]];
+    }
+    cur[parts[parts.length - 1]] = value;
+  }
+  function today() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
+  /* ── 홈페이지 기준 경로 (admin.html 은 같은 폴더, admin/index.html 은 한 단계 위) ── */
+  function siteBase() {
+    var p = location.pathname || "";
+    if (/\/admin\/?(index\.html)?$/i.test(p)) return "../";
+    return "./";
+  }
+
+  /* ── 로컬 저장 (토큰은 이 브라우저에만) ── */
+  function loadAuth() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (o && typeof o.token === "string" && o.token.trim()) return o;
+    } catch (e) {}
+    return null;
+  }
+  function saveAuth() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: state.token, repo: state.repo, branch: state.branch }));
+    } catch (e) {}
+  }
+  function clearAuth() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  /* ── UTF-8 안전 Base64 ── */
+  function utf8ToBase64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+  function base64ToUtf8(b64) {
+    var bin = atob(String(b64 || "").replace(/\s+/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  /* ── GitHub API ── */
+  function ghFetch(url, opts) {
+    opts = opts || {};
+    var headers = {
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+    if (state.token) headers["Authorization"] = "Bearer " + state.token;
+    if (opts.body) headers["Content-Type"] = "application/json; charset=utf-8";
+    return fetch(url, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: "no-store"
+    });
+  }
+  function ghMessage(res) {
+    return res.json().then(function (j) { return j && j.message ? j.message : ""; }).catch(function () { return ""; });
+  }
+  function friendlyError(status, detail) {
+    if (status === 0) return detail || "요청을 처리하지 못했습니다.";
+    if (status === 401) return "토큰이 만료되었거나 잘못되었습니다. GitHub 토큰을 다시 확인해 주세요.";
+    if (status === 403) return "토큰 권한이 부족하거나 요청 한도를 넘었습니다. 이 저장소의 Contents 권한이 ‘Read and write’인지 확인해 주세요.";
+    if (status === 404) return "저장소·브랜치를 찾을 수 없거나 토큰이 이 저장소에 접근할 수 없습니다. 저장소 이름과 브랜치, 권한을 확인해 주세요.";
+    if (status === 409) return "저장소 내용이 그사이에 바뀌었습니다. ‘최신 내용 다시 불러오기’를 누른 뒤 다시 저장해 주세요.";
+    if (status === 422) return "브랜치 보호 설정 등으로 저장이 거부되었습니다. 저장소 설정을 확인해 주세요.";
+    if (status >= 500) return "GitHub 서버에 일시적인 문제가 있습니다. 잠시 후 다시 시도해 주세요.";
+    return "요청을 처리하지 못했습니다. (오류 " + status + ")" + (detail ? " — " + detail : "");
+  }
+  function errText(err) {
+    if (err && err.conflict) return "저장소 내용이 그사이에 바뀌었습니다. ‘최신 내용 다시 불러오기’를 누른 뒤 다시 저장해 주세요.";
+    if (err && typeof err.status === "number") return friendlyError(err.status, err.detail);
+    return "네트워크 연결을 확인해 주세요. 인터넷이 끊겼거나 GitHub에 접속하지 못했습니다.";
+  }
+  function repoExists() {
+    return ghFetch(API + "/repos/" + state.repo).then(function (r) {
+      if (r.ok) return true;
+      if (r.status === 404) return false;
+      return ghMessage(r).then(function (m) { throw { status: r.status, detail: m }; });
+    });
+  }
+  function fetchSiteContent() {
+    return fetch(siteBase() + FILE_PATH, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .catch(function () { return {}; });
+  }
+  function fetchContent() {
+    var url = API + "/repos/" + state.repo + "/contents/" + FILE_PATH + "?ref=" + encodeURIComponent(state.branch);
+    return ghFetch(url).then(function (res) {
+      if (res.status === 404) {
+        return repoExists().then(function (exists) {
+          if (!exists) throw { status: 404 };
+          return fetchSiteContent().then(function (data) {
+            return { sha: null, data: data, missing: true };
+          });
+        });
+      }
+      if (!res.ok) {
+        return ghMessage(res).then(function (m) { throw { status: res.status, detail: m }; });
+      }
+      return res.json().then(function (j) {
+        var text;
+        try {
+          text = base64ToUtf8(j.content);
+          var data = JSON.parse(text);
+          return { sha: j.sha, data: data, missing: false };
+        } catch (e) {
+          throw { status: 0, detail: "저장소의 data/content.json 형식을 읽지 못했습니다." };
+        }
+      });
+    });
+  }
+
+  /* ── 내용 구조 보정 ── */
+  function normalize(d) {
+    d = (d && typeof d === "object" && !Array.isArray(d)) ? d : {};
+    if (!d.meta || typeof d.meta !== "object") d.meta = {};
+    if (!d.business || typeof d.business !== "object") d.business = {};
+    if (!d.hero || typeof d.hero !== "object") d.hero = {};
+    if (!Array.isArray(d.hero.facts)) d.hero.facts = [];
+    for (var i = 0; i < 3; i++) {
+      if (!d.hero.facts[i] || typeof d.hero.facts[i] !== "object") d.hero.facts[i] = {};
+    }
+    if (!d.sections || typeof d.sections !== "object") d.sections = {};
+    ["principles", "compare", "work", "materials", "cost", "process", "faq", "quote"].forEach(function (k) {
+      if (!d.sections[k] || typeof d.sections[k] !== "object") d.sections[k] = {};
+    });
+    if (!Array.isArray(d.sections.principles.cards)) d.sections.principles.cards = [];
+    for (var j = 0; j < 3; j++) {
+      if (!d.sections.principles.cards[j] || typeof d.sections.principles.cards[j] !== "object") d.sections.principles.cards[j] = {};
+    }
+    if (!Array.isArray(d.sections.cost.rows)) d.sections.cost.rows = [];
+    if (!Array.isArray(d.faq)) d.faq = [];
+    if (!d.quoteSms || typeof d.quoteSms !== "object") d.quoteSms = {};
+    return d;
+  }
+
+  /* ── 입력칸 채우기 ── */
+  function fillForm(data) {
+    data = normalize(data);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-field]"), function (el) {
+      var v = getPath(data, el.getAttribute("data-field"));
+      el.value = (typeof v === "string" || typeof v === "number") ? String(v) : "";
+    });
+    renderCostRows(data.sections.cost.rows);
+    renderFaqRows(data.faq);
+    updateQuotePreview();
+    state.dirty = false;
+    updateDirtyUI();
+    hideResult();
+  }
+
+  /* ── 단가표 행 ── */
+  var costRowsEl = $("costRows");
+  var faqRowsEl = $("faqRows");
+
+  function renumberCost() {
+    Array.prototype.forEach.call(costRowsEl.querySelectorAll("[data-cost-row]"), function (row, i) {
+      var t = row.querySelector(".row-title");
+      if (t) t.textContent = "단가표 행 " + (i + 1);
+    });
+  }
+  function renumberFaq() {
+    Array.prototype.forEach.call(faqRowsEl.querySelectorAll("[data-faq-row]"), function (row, i) {
+      var t = row.querySelector(".row-title");
+      if (t) t.textContent = "FAQ " + (i + 1);
+    });
+  }
+  function addCostRow(row) {
+    row = row && typeof row === "object" ? row : {};
+    var card = document.createElement("div");
+    card.className = "row-card";
+    card.setAttribute("data-cost-row", "");
+    card.innerHTML =
+      '<div class="row-head"><strong class="row-title"></strong><button type="button" class="danger-btn" data-remove-row>삭제</button></div>' +
+      '<div class="field"><label>항목명</label><input type="text" data-rf="name" placeholder="예: 욕실 1곳" autocomplete="off"></div>' +
+      '<div class="field"><label>작업 범위</label><input type="text" data-rf="scope" placeholder="예: 십자 줄눈 + 변기 테두리 케라폭시" autocomplete="off"></div>' +
+      '<div class="grid-2">' +
+        '<div class="field"><label>가격/기준</label><input type="text" data-rf="price" placeholder="예: 확정 단가 준비 중 · 350,000원" autocomplete="off"></div>' +
+        '<div class="field"><label>비고</label><input type="text" data-rf="note" placeholder="예: 사진 문자 후 안내" autocomplete="off"></div>' +
+      '</div>';
+    card.querySelector('[data-rf="name"]').value = typeof row.name === "string" ? row.name : "";
+    card.querySelector('[data-rf="scope"]').value = typeof row.scope === "string" ? row.scope : "";
+    card.querySelector('[data-rf="price"]').value = typeof row.price === "string" ? row.price : "";
+    card.querySelector('[data-rf="note"]').value = typeof row.note === "string" ? row.note : "";
+    costRowsEl.appendChild(card);
+    renumberCost();
+  }
+  function renderCostRows(rows) {
+    while (costRowsEl.firstChild) costRowsEl.removeChild(costRowsEl.firstChild);
+    if (!rows || !rows.length) {
+      var empty = document.createElement("div");
+      empty.className = "rows-empty";
+      empty.textContent = "아직 단가표 행이 없습니다. 아래 ‘+ 단가표 행 추가’를 눌러 만드세요.";
+      costRowsEl.appendChild(empty);
+      return;
+    }
+    rows.forEach(function (r) { addCostRow(r); });
+  }
+
+  /* ── FAQ 행 ── */
+  function addFaqRow(item) {
+    item = item && typeof item === "object" ? item : {};
+    var card = document.createElement("div");
+    card.className = "row-card";
+    card.setAttribute("data-faq-row", "");
+    card.innerHTML =
+      '<div class="row-head"><strong class="row-title"></strong><button type="button" class="danger-btn" data-remove-row>삭제</button></div>' +
+      '<div class="field"><label>질문</label><input type="text" data-rf="q" placeholder="예: 시공 시간은 얼마나 걸리나요?" autocomplete="off"></div>' +
+      '<div class="field"><label>답변</label><textarea data-rf="a" rows="3" placeholder="손님이 이해하기 쉽게 답변을 적어 주세요."></textarea></div>';
+    card.querySelector('[data-rf="q"]').value = typeof item.q === "string" ? item.q : "";
+    card.querySelector('[data-rf="a"]').value = typeof item.a === "string" ? item.a : "";
+    faqRowsEl.appendChild(card);
+    renumberFaq();
+  }
+  function renderFaqRows(items) {
+    while (faqRowsEl.firstChild) faqRowsEl.removeChild(faqRowsEl.firstChild);
+    if (!items || !items.length) {
+      var empty = document.createElement("div");
+      empty.className = "rows-empty";
+      empty.textContent = "아직 FAQ가 없습니다. 아래 ‘+ FAQ 추가’를 눌러 만드세요.";
+      faqRowsEl.appendChild(empty);
+      return;
+    }
+    items.forEach(function (it) { addFaqRow(it); });
+  }
+
+  /* ── 견적 문자 미리보기 ── */
+  function fieldValue(path) {
+    var el = document.querySelector('[data-field="' + path + '"]');
+    return el ? el.value : "";
+  }
+  function updateQuotePreview() {
+    var intro = fieldValue("quoteSms.intro");
+    var aptLabel = fieldValue("quoteSms.aptLabel") || "아파트명";
+    var aptPh = fieldValue("quoteSms.aptPlaceholder");
+    var areaLabel = fieldValue("quoteSms.areaLabel") || "시공구역";
+    var areaPh = fieldValue("quoteSms.areaPlaceholder");
+    var dateLabel = fieldValue("quoteSms.dateLabel") || "희망일";
+    var datePh = fieldValue("quoteSms.datePlaceholder");
+    var closing = fieldValue("quoteSms.closing");
+    $("quotePreview").textContent = [
+      intro,
+      aptLabel + ": " + aptPh,
+      areaLabel + ": " + areaPh,
+      dateLabel + ": " + datePh,
+      closing
+    ].join("\n");
+  }
+
+  /* ── 탭 전환 ── */
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll("#tabs .tab"));
+  function selectTab(id) {
+    tabButtons.forEach(function (btn) {
+      var on = btn.id === id;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+      var panel = $(btn.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+    });
+  }
+  tabButtons.forEach(function (btn, i) {
+    btn.addEventListener("click", function () { selectTab(btn.id); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault();
+      var n = i;
+      if (e.key === "ArrowRight") n = (i + 1) % tabButtons.length;
+      else if (e.key === "ArrowLeft") n = (i - 1 + tabButtons.length) % tabButtons.length;
+      else if (e.key === "Home") n = 0;
+      else n = tabButtons.length - 1;
+      selectTab(tabButtons[n].id);
+      tabButtons[n].focus();
+    });
+  });
+
+  /* ── 변경 표시 ── */
+  function updateDirtyUI() {
+    var dot = $("dirtyDot");
+    if (dot) dot.classList.toggle("on", !!state.dirty);
+    var reset = $("resetBtn");
+    if (reset) reset.disabled = !state.dirty || state.saving;
+  }
+  function markDirty() {
+    if (!state.dirty) {
+      state.dirty = true;
+      updateDirtyUI();
+      setSaveState("변경사항이 있습니다. 아직 저장되지 않았습니다.", "");
+    }
+  }
+  function setSaveState(msg, kind) {
+    $("saveMsg").textContent = msg;
+    var box = $("saveState");
+    box.classList.toggle("is-error", kind === "error");
+    box.classList.toggle("is-ok", kind === "ok");
+  }
+  function hideResult() {
+    var box = $("resultBox");
+    box.hidden = true;
+    box.className = "result-box";
+    while (box.firstChild) box.removeChild(box.firstChild);
+  }
+  function showResult(kind, msg, withLink) {
+    var box = $("resultBox");
+    box.hidden = false;
+    box.className = "result-box " + (kind === "ok" ? "ok" : "err");
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var p = document.createElement("p");
+    p.textContent = msg;
+    box.appendChild(p);
+    if (withLink) {
+      var a = document.createElement("a");
+      a.className = "primary-btn";
+      a.href = LIVE_URL;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "홈페이지 확인하기 ↗";
+      box.appendChild(a);
+    }
+  }
+
+  /* ── 입력 이벤트 ── */
+  $("editForm").addEventListener("input", function (e) {
+    markDirty();
+    if (e.target && e.target.closest && e.target.closest("#panel-quote")) updateQuotePreview();
+  });
+  costRowsEl.addEventListener("input", markDirty);
+  faqRowsEl.addEventListener("input", markDirty);
+  costRowsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-remove-row]") : null;
+    if (!btn) return;
+    var row = btn.closest("[data-cost-row]");
+    if (!row) return;
+    row.parentNode.removeChild(row);
+    renumberCost();
+    if (!costRowsEl.querySelector("[data-cost-row]")) renderCostRows([]);
+    markDirty();
+  });
+  faqRowsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-remove-row]") : null;
+    if (!btn) return;
+    var row = btn.closest("[data-faq-row]");
+    if (!row) return;
+    row.parentNode.removeChild(row);
+    renumberFaq();
+    if (!faqRowsEl.querySelector("[data-faq-row]")) renderFaqRows([]);
+    markDirty();
+  });
+  $("addCostRow").addEventListener("click", function () {
+    var empty = costRowsEl.querySelector(".rows-empty");
+    if (empty) costRowsEl.removeChild(empty);
+    addCostRow({});
+    markDirty();
+    var rows = costRowsEl.querySelectorAll("[data-cost-row]");
+    var last = rows[rows.length - 1];
+    if (last) last.querySelector('[data-rf="name"]').focus();
+  });
+  $("addFaq").addEventListener("click", function () {
+    var empty = faqRowsEl.querySelector(".rows-empty");
+    if (empty) faqRowsEl.removeChild(empty);
+    addFaqRow({});
+    markDirty();
+    var rows = faqRowsEl.querySelectorAll("[data-faq-row]");
+    var last = rows[rows.length - 1];
+    if (last) last.querySelector('[data-rf="q"]').focus();
+  });
+
+  /* ── 값 모으기 · 검사 ── */
+  function isHttpUrl(v) {
+    if (typeof v !== "string") return false;
+    var s = v.trim();
+    if (!s) return false;
+    var compact = s.replace(/[\u0000-\u0020\u007f]+/g, "");
+    if (!/^https?:\/\/[^\s"'<>]+$/i.test(compact)) return false;
+    return true;
+  }
+  function validateAndCollect() {
+    var out = normalize(deepClone(state.loaded || {}));
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-field]"), function (el) {
+      setPath(out, el.getAttribute("data-field"), el.value.trim());
+    });
+
+    /* 필수 항목 */
+    var required = [
+      ["business.companyName", "회사명"],
+      ["business.ownerName", "대표자명"],
+      ["business.phone", "연락처"],
+      ["hero.slogan", "메인 슬로건"],
+      ["hero.titleKey", "부제목"]
+    ];
+    for (var i = 0; i < required.length; i++) {
+      var v = getPath(out, required[i][0]);
+      if (typeof v !== "string" || !v.trim()) {
+        return { ok: false, error: "‘" + required[i][1] + "’ 항목을 채워 주세요." };
+      }
+    }
+    var digits = String(out.business.phone).replace(/[^0-9]/g, "");
+    if (digits.length < 9) {
+      return { ok: false, error: "연락처를 전화번호 형식으로 확인해 주세요. (예: 010-6835-7997)" };
+    }
+
+    /* 링크 검사 — http/https만 허용, javascript: 등 차단 */
+    var urlInputs = document.querySelectorAll("[data-url]");
+    for (var j = 0; j < urlInputs.length; j++) {
+      var input = urlInputs[j];
+      var val = input.value.trim();
+      if (val && !isHttpUrl(val)) {
+        var labelEl = input.id ? document.querySelector('label[for="' + input.id + '"]') : null;
+        var label = labelEl ? labelEl.textContent : "링크";
+        selectTab("tab-basic");
+        input.focus();
+        return { ok: false, error: "‘" + label + "’에는 https:// 또는 http://로 시작하는 주소만 넣을 수 있습니다." };
+      }
+    }
+
+    /* 단가표 행 */
+    var costOut = [];
+    var costCards = costRowsEl.querySelectorAll("[data-cost-row]");
+    for (var k = 0; k < costCards.length; k++) {
+      var card = costCards[k];
+      var row = {
+        name: card.querySelector('[data-rf="name"]').value.trim(),
+        scope: card.querySelector('[data-rf="scope"]').value.trim(),
+        price: card.querySelector('[data-rf="price"]').value.trim(),
+        note: card.querySelector('[data-rf="note"]').value.trim()
+      };
+      if (!row.name && !row.scope && !row.price && !row.note) continue;
+      if (!row.name || !row.price) {
+        selectTab("tab-cost");
+        (row.name ? card.querySelector('[data-rf="price"]') : card.querySelector('[data-rf="name"]')).focus();
+        return { ok: false, error: "단가표 " + (k + 1) + "번째 행의 ‘항목명’과 ‘가격/기준’을 모두 채워 주세요." };
+      }
+      costOut.push(row);
+    }
+    out.sections.cost.rows = costOut;
+
+    /* FAQ 행 */
+    var faqOut = [];
+    var faqCards = faqRowsEl.querySelectorAll("[data-faq-row]");
+    for (var m = 0; m < faqCards.length; m++) {
+      var fcard = faqCards[m];
+      var q = fcard.querySelector('[data-rf="q"]').value.trim();
+      var a = fcard.querySelector('[data-rf="a"]').value.trim();
+      if (!q && !a) continue;
+      if (!q || !a) {
+        selectTab("tab-faq");
+        (q ? fcard.querySelector('[data-rf="a"]') : fcard.querySelector('[data-rf="q"]')).focus();
+        return { ok: false, error: "FAQ " + (m + 1) + "번째의 ‘질문’과 ‘답변’을 모두 채워 주세요." };
+      }
+      faqOut.push({ q: q, a: a });
+    }
+    out.faq = faqOut;
+
+    return { ok: true, data: out };
+  }
+
+  /* ── 저장 ── */
+  function setSaving(on) {
+    state.saving = !!on;
+    $("saveBtn").disabled = !!on;
+    $("resetBtn").disabled = !!on || !state.dirty;
+    $("reloadBtn").disabled = !!on;
+    $("saveBtn").textContent = on ? "저장 중…" : "변경사항 홈페이지에 바로 반영하기";
+  }
+
+  function doSave() {
+    if (state.saving) return;
+    var check = validateAndCollect();
+    if (!check.ok) {
+      setSaveState(check.error, "error");
+      return;
+    }
+    var payload = check.data;
+    if (!payload.meta) payload.meta = {};
+    payload.meta.updatedAt = today();
+    var prevVer = state.loaded && state.loaded.meta ? parseInt(state.loaded.meta.version, 10) : NaN;
+    payload.meta.version = (isNaN(prevVer) ? 1 : prevVer) + 1;
+    var text = JSON.stringify(payload, null, 2) + "\n";
+
+    hideResult();
+    setSaving(true);
+    setSaveState("저장 중… GitHub에 올리는 중입니다.", "");
+
+    var baseUrl = API + "/repos/" + state.repo + "/contents/" + FILE_PATH;
+    var refUrl = baseUrl + "?ref=" + encodeURIComponent(state.branch);
+
+    ghFetch(refUrl)
+      .then(function (res) {
+        if (res.status === 404) {
+          return repoExists().then(function (exists) {
+            if (!exists) throw { status: 404 };
+            return { sha: null };
+          });
+        }
+        if (!res.ok) {
+          return ghMessage(res).then(function (m) { throw { status: res.status, detail: m }; });
+        }
+        return res.json().then(function (j) { return { sha: j && j.sha ? j.sha : null }; });
+      })
+      .then(function (info) {
+        if (state.sha && info.sha && info.sha !== state.sha) throw { conflict: true };
+        if (!state.sha && info.sha) throw { conflict: true };
+        var body = {
+          message: COMMIT_MSG,
+          content: utf8ToBase64(text),
+          branch: state.branch
+        };
+        if (info.sha) body.sha = info.sha;
+        return ghFetch(baseUrl, { method: "PUT", body: body }).then(function (res) {
+          if (!res.ok) {
+            return ghMessage(res).then(function (m) { throw { status: res.status, detail: m }; });
+          }
+          return res.json();
+        });
+      })
+      .then(function (j) {
+        if (j && j.content && j.content.sha) state.sha = j.content.sha;
+        state.loaded = deepClone(payload);
+        state.dirty = false;
+        setSaving(false);
+        updateDirtyUI();
+        var okMsg = "저장 완료! 약 10~30초 뒤 cheongdamcompany.kr에 자동 반영됩니다.";
+        setSaveState(okMsg, "ok");
+        showResult("ok", okMsg, true);
+        $("loadInfo").textContent = state.repo + " · " + state.branch + " · 방금 저장함 (" + payload.meta.updatedAt + ")";
+      })
+      .catch(function (err) {
+        setSaving(false);
+        updateDirtyUI();
+        var msg = errText(err);
+        setSaveState(msg, "error");
+        showResult("err", msg, false);
+      });
+  }
+  $("saveBtn").addEventListener("click", doSave);
+  $("resetBtn").addEventListener("click", function () {
+    if (!state.loaded) return;
+    fillForm(state.loaded);
+    setSaveState("불러온 내용으로 되돌렸습니다.", "");
+  });
+
+  /* ── 로그인 / 연결 ── */
+  function setLoginMsg(msg, ok) {
+    var el = $("loginMsg");
+    el.textContent = msg || "";
+    el.classList.toggle("ok", !!ok);
+  }
+  function readLoginForm() {
+    var token = $("tokenInput").value.trim();
+    var repo = $("repoInput").value.trim();
+    var branch = $("branchInput").value.trim();
+    if (!token) return { ok: false, error: "GitHub 토큰을 입력해 주세요." };
+    if (/\s/.test(token)) return { ok: false, error: "토큰에 공백이 들어 있습니다. 다시 복사해서 붙여넣어 주세요." };
+    if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) return { ok: false, error: "저장소는 ‘소유자/저장소이름’ 형식으로 적어 주세요. (예: jsks0717-create/cheongdam-homepage)" };
+    if (!/^[A-Za-z0-9._\/-]+$/.test(branch)) return { ok: false, error: "브랜치 이름을 확인해 주세요. (예: main)" };
+    return { ok: true, token: token, repo: repo, branch: branch };
+  }
+  function showLogin(msg, ok) {
+    $("viewLogin").hidden = false;
+    $("viewEditor").hidden = true;
+    $("saveBar").hidden = true;
+    $("logoutBtn").hidden = true;
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "연결하고 내용 불러오기";
+    $("backBtn").hidden = !state.loaded;
+    setLoginMsg(msg || "", ok);
+  }
+  function connect(isAuto) {
+    var form = readLoginForm();
+    if (!form.ok) {
+      showLogin(form.error, false);
+      return;
+    }
+    state.token = form.token;
+    state.repo = form.repo;
+    state.branch = form.branch;
+    saveAuth();
+    setLoginMsg(isAuto ? "저장된 토큰으로 내용을 불러오는 중…" : "연결하는 중… 내용을 불러옵니다.", true);
+    $("loginBtn").disabled = true;
+    $("loginBtn").textContent = "불러오는 중…";
+    fetchContent().then(function (res) {
+      showEditor(res);
+    }).catch(function (err) {
+      var msg = errText(err);
+      showLogin(msg, false);
+    });
+  }
+  function showEditor(res) {
+    var data = normalize(res.data);
+    state.sha = res.sha;
+    state.loaded = deepClone(data);
+    state.dirty = false;
+    fillForm(data);
+    $("viewLogin").hidden = true;
+    $("viewEditor").hidden = false;
+    $("saveBar").hidden = false;
+    $("logoutBtn").hidden = false;
+    $("backBtn").hidden = true;
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "연결하고 내용 불러오기";
+    $("loadInfo").textContent = state.repo + " · " + state.branch + " · 방금 불러옴" + (res.missing ? " · 저장소에 파일이 없어 새로 만듭니다" : "");
+    setSaveState("불러온 내용을 편집할 수 있습니다.", "");
+    selectTab("tab-basic");
+  }
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    connect(false);
+  });
+  $("logoutBtn").addEventListener("click", function () {
+    clearAuth();
+    state.token = "";
+    state.sha = null;
+    state.loaded = null;
+    state.dirty = false;
+    $("tokenInput").value = "";
+    $("repoInput").value = state.repo || DEFAULT_REPO;
+    $("branchInput").value = state.branch || DEFAULT_BRANCH;
+    hideResult();
+    showLogin("로그아웃했습니다. 저장된 토큰을 이 브라우저에서 지웠습니다.", true);
+  });
+  $("changeTokenBtn").addEventListener("click", function () {
+    $("viewLogin").hidden = false;
+    $("viewEditor").hidden = true;
+    $("saveBar").hidden = true;
+    $("logoutBtn").hidden = true;
+    $("tokenInput").value = "";
+    $("repoInput").value = state.repo;
+    $("branchInput").value = state.branch;
+    $("backBtn").hidden = !state.loaded;
+    setLoginMsg("새 토큰을 입력해 주세요.", "");
+    $("tokenInput").focus();
+  });
+  $("backBtn").addEventListener("click", function () {
+    if (!state.loaded) return;
+    $("viewLogin").hidden = true;
+    $("viewEditor").hidden = false;
+    $("saveBar").hidden = false;
+    $("logoutBtn").hidden = false;
+    setSaveState("불러온 내용을 편집할 수 있습니다.", "");
+  });
+  $("reloadBtn").addEventListener("click", function () {
+    if (state.saving) return;
+    if (state.dirty && !window.confirm("저장하지 않은 변경사항이 있습니다. 최신 내용을 다시 불러오면 변경사항이 사라집니다. 계속할까요?")) return;
+    $("reloadBtn").disabled = true;
+    setSaveState("최신 내용을 불러오는 중…", "");
+    fetchContent().then(function (res) {
+      $("reloadBtn").disabled = false;
+      showEditor(res);
+    }).catch(function (err) {
+      $("reloadBtn").disabled = false;
+      var msg = errText(err);
+      setSaveState(msg, "error");
+      showResult("err", msg, false);
+    });
+  });
+
+  window.addEventListener("beforeunload", function (e) {
+    if (state.dirty && !state.saving) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+
+  /* ── 시작 ── */
+  function init() {
+    $("homeLink").setAttribute("href", siteBase() + "index.html");
+    var auth = loadAuth();
+    if (auth) {
+      state.token = auth.token;
+      state.repo = auth.repo || DEFAULT_REPO;
+      state.branch = auth.branch || DEFAULT_BRANCH;
+      $("tokenInput").value = state.token;
+      $("repoInput").value = state.repo;
+      $("branchInput").value = state.branch;
+      connect(true);
+    } else {
+      $("repoInput").value = DEFAULT_REPO;
+      $("branchInput").value = DEFAULT_BRANCH;
+      showLogin("", false);
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
