@@ -348,7 +348,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ba-fig figcaption strong { font-weight: 800; }
 
 /* ── 시공 사례 (지역 필터 · 카드 · 갤러리) ───────────── */
-.region-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.job-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.job-tabs .filter-btn[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.job-tabs .filter-btn[aria-pressed="true"] span { color: rgba(255,255,255,.82); }
+.filter-btn:disabled { opacity: .42; cursor: default; }
+.filter-btn:disabled:hover { border-color: var(--line); }
+.region-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .filter-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 700; color: var(--char); cursor: pointer; transition: background-color .12s ease, color .12s ease, border-color .12s ease; }
 .filter-btn span { font-size: 12px; font-weight: 700; color: var(--grey); font-variant-numeric: tabular-nums; }
 .filter-btn:hover { border-color: var(--blue); }
@@ -419,6 +424,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mat-card li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
 .fine { margin-top: 14px; font-size: 12.5px; line-height: 1.65; color: var(--grey); }
 .mats-credit { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--char-2); }
+.role-block { margin-top: 26px; }
+.role-title { margin-top: 6px; font-size: 20px; letter-spacing: -0.01em; }
+.role-lead { margin-top: 8px; font-size: 14.5px; line-height: 1.7; color: var(--char-2); }
+.role-lead strong { color: var(--char); font-weight: 800; }
+.role-block .cmp-scroll { margin-top: 14px; }
+.role-table tbody th { width: 150px; white-space: normal; }
 .mats-credit strong { color: var(--char); font-weight: 800; }
 
 /* ── 비용 기준 ──────────────────────────────────────── */
@@ -684,20 +695,26 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <div class="sec-head">
         <span class="eyebrow">Installation Cases</span>
         <h2 data-cd="sections.work.title">시공 사례</h2>
-        <p class="sec-lead" data-cd="sections.work.lead">실제 시공 현장 80곳입니다. 사진은 모두 청담컴퍼니가 직접 시공한 현장이며, 현장 날짜는 블로그에 올린 시점 기준입니다. 지역을 고르고 현장 카드를 눌러 사진을 크게 볼 수 있습니다.</p>
+        <p class="sec-lead" data-cd="sections.work.lead">실제 시공 현장 90곳입니다. 케라폭시 줄눈 시공 80곳과 실리콘 시공 10곳을 공종과 지역으로 골라 보실 수 있습니다. 사진은 모두 청담컴퍼니가 직접 시공한 현장이며, 현장 날짜는 블로그에 올린 시점 기준입니다. 현장 카드를 눌러 사진을 크게 볼 수 있습니다.</p>
+      </div>
+
+      <div class="job-tabs" role="group" aria-label="공종별 시공 사례 필터">
+        <button class="filter-btn job-btn" type="button" data-job="all" aria-pressed="true">전체 <span>90</span></button>
+        <button class="filter-btn job-btn" type="button" data-job="kerapoxy" aria-pressed="false">케라폭시 줄눈 <span>80</span></button>
+        <button class="filter-btn job-btn" type="button" data-job="silicon" aria-pressed="false">실리콘 시공 <span>10</span></button>
       </div>
 
       <div class="region-filter" role="group" aria-label="지역별 시공 사례 필터">
-        <button class="filter-btn" type="button" data-region="all" aria-pressed="true">전체 <span>80</span></button>
-        <button class="filter-btn" type="button" data-region="seoul" aria-pressed="false">서울 <span>21</span></button>
-        <button class="filter-btn" type="button" data-region="gg" aria-pressed="false">경기·인천 <span>35</span></button>
+        <button class="filter-btn" type="button" data-region="all" aria-pressed="true">전체 <span>90</span></button>
+        <button class="filter-btn" type="button" data-region="seoul" aria-pressed="false">서울 <span>23</span></button>
+        <button class="filter-btn" type="button" data-region="gg" aria-pressed="false">경기·인천 <span>41</span></button>
         <button class="filter-btn" type="button" data-region="chung" aria-pressed="false">충청 <span>20</span></button>
         <button class="filter-btn" type="button" data-region="gw" aria-pressed="false">강원 <span>4</span></button>
       </div>
-      <p class="filter-note">지역 구분은 시공 현장 기준이며, 인천 검단 현장은 ‘경기·인천’ 권역에 함께 묶었습니다. 각 카드의 ‘블로그 자세히 보기’는 해당 현장의 블로그 후기 글로 바로 연결됩니다.</p>
+      <p class="filter-note">공종(케라폭시 줄눈 · 실리콘 시공)을 고른 뒤 지역으로 좁혀 보실 수 있습니다. 지역 구분은 시공 현장 기준이며, 인천 검단 현장은 ‘경기·인천’ 권역에 함께 묶었습니다. 지역이 표기되지 않은 실리콘 현장 2곳은 ‘전체’에서만 보입니다. 각 카드의 ‘블로그 자세히 보기’는 해당 현장의 블로그 후기 글로 바로 연결됩니다.</p>
 
       <div class="site-grid" role="tablist" aria-label="시공 현장 선택">
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-hs" aria-controls="panel-hs" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/hs-bath.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="힐스테이트 동작시그니처 시공 후 욕실 바닥 전체 — 균일하게 채운 줄눈과 변기 테두리 케라폭시"></span>
             <span class="site-text" role="presentation">
@@ -708,7 +725,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224519205313" target="_blank" rel="noopener" aria-label="힐스테이트 동작 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-dc" aria-controls="panel-dc" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/dc-bath.jpg" width="966" height="725" loading="lazy" decoding="async" alt="대치동 아이파크 시공 후 욕실 전체 — 욕조와 세면대, 변기 주변 줄눈을 케라폭시로 새로 마감한 모습"></span>
             <span class="site-text" role="presentation">
@@ -719,7 +736,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223682953631" target="_blank" rel="noopener" aria-label="대치동 아이파크 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-op" aria-controls="panel-op" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/op-05.jpg" width="966" height="725" loading="lazy" decoding="async" alt="올림픽파크포레온 욕실 바닥 — 케라폭시 111번 마감 후 양생 안내문"></span>
             <span class="site-text" role="presentation">
@@ -730,7 +747,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223679320097" target="_blank" rel="noopener" aria-label="올림픽파크포레온 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-nh" aria-controls="panel-nh" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/nh-04.jpg" width="966" height="725" loading="lazy" decoding="async" alt="남산롯데캐슬아이리스 안방욕실 바닥 — 케라폭시 113번으로 마감"></span>
             <span class="site-text" role="presentation">
@@ -741,7 +758,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223299992266" target="_blank" rel="noopener" aria-label="남산롯데캐슬 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-hk" aria-controls="panel-hk" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/hk-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="흑석동 리버파크자이 현관 십자 줄눈 접사 — 케라폭시 132번"></span>
             <span class="site-text" role="presentation">
@@ -752,7 +769,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223070556182" target="_blank" rel="noopener" aria-label="흑석 리버파크자이 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-kc" aria-controls="panel-kc" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/kc-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="동작구 KCC아파트 시공 후 — 공용욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -763,7 +780,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222763990104" target="_blank" rel="noopener" aria-label="동작구 KCC아파트 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-bk" aria-controls="panel-bk" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/bk-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="강북 SK북한산시티 시공 후 — 안방욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -774,7 +791,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222745026598" target="_blank" rel="noopener" aria-label="강북 SK북한산시티 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-rv" aria-controls="panel-rv" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/rv-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="강서구 리버펠리스 시공 후 — 안방욕실 전체 2"></span>
             <span class="site-text" role="presentation">
@@ -785,7 +802,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222731796093" target="_blank" rel="noopener" aria-label="강서구 리버펠리스 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-tp" aria-controls="panel-tp" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/tp-09.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="도곡동 타워팰리스 시공 후 — 거실욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -796,7 +813,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222716023093" target="_blank" rel="noopener" aria-label="도곡동 타워팰리스 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ge" aria-controls="panel-ge" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ge-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="성북구 길음뉴타운 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -807,7 +824,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222665566556" target="_blank" rel="noopener" aria-label="성북구 길음뉴타운 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-mb" aria-controls="panel-mb" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/mb-13.jpg" width="966" height="725" loading="lazy" decoding="async" alt="마곡 엠밸리 9단지 시공 후 — 배수구 마감"></span>
             <span class="site-text" role="presentation">
@@ -818,7 +835,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222597476113" target="_blank" rel="noopener" aria-label="마곡 엠밸리 9단지 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-db" aria-controls="panel-db" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/db-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="송파 동부센트레빌 시공 후 — 바닥 줄눈 접사"></span>
             <span class="site-text" role="presentation">
@@ -829,7 +846,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222581312715" target="_blank" rel="noopener" aria-label="송파 동부센트레빌 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ts" aria-controls="panel-ts" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ts-11.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 더샵스타시티 시공 후 — 변기 주변"></span>
             <span class="site-text" role="presentation">
@@ -840,7 +857,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222561346656" target="_blank" rel="noopener" aria-label="광진 더샵스타시티 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-dw" aria-controls="panel-dw" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/dw-11.jpg" width="966" height="725" loading="lazy" decoding="async" alt="미아동 두산위브 시공 후 — 안방욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -851,7 +868,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222556857136" target="_blank" rel="noopener" aria-label="미아동 두산위브 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-rw" aria-controls="panel-rw" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/rw-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="성북 래미안월곡 줄눈 깊이 제거 작업"></span>
             <span class="site-text" role="presentation">
@@ -862,7 +879,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222445586265" target="_blank" rel="noopener" aria-label="성북 래미안월곡 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-pf" aria-controls="panel-pf" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/pf-12.jpg" width="966" height="725" loading="lazy" decoding="async" alt="송파 파인타운 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -873,7 +890,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222746477708" target="_blank" rel="noopener" aria-label="송파 파인타운 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-mp" aria-controls="panel-mp" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/mp-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="서울 마포 아파트 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -884,7 +901,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222439166235" target="_blank" rel="noopener" aria-label="서울 마포 아파트 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-sw" aria-controls="panel-sw" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/sw-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="서초 래미안리더스원 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -895,7 +912,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222435584426" target="_blank" rel="noopener" aria-label="서초 래미안리더스원 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-os" aria-controls="panel-os" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/os-14.jpg" width="966" height="725" loading="lazy" decoding="async" alt="송파 올림픽선수기자촌 시공 후 — 욕실 전체 2"></span>
             <span class="site-text" role="presentation">
@@ -906,7 +923,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222328180270" target="_blank" rel="noopener" aria-label="송파 올림픽선수기자촌 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-bb" aria-controls="panel-bb" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/bb-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="서울 방배 아파트 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -917,7 +934,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222282464645" target="_blank" rel="noopener" aria-label="서울 방배 아파트 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="seoul" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-bv" aria-controls="panel-bv" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/bv-08.jpg" width="960" height="720" loading="lazy" decoding="async" alt="방화 동부센트레빌 2차 시공 후 — 거실화장실 전체"></span>
             <span class="site-text" role="presentation">
@@ -928,7 +945,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222179276053" target="_blank" rel="noopener" aria-label="방화 동부센트레빌 2차 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card is-active" data-region="gg" role="presentation">
+        <article class="site-card is-active" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-sd" aria-controls="panel-sd" aria-selected="true" tabindex="0">
             <span class="site-thumb" role="presentation"><img src="img/sd-after-bath1.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="서동탄역 더샵 파크시티 시공 후 욕실1 완성 — 깔끔하게 다시 채운 욕실 바닥 줄눈"></span>
             <span class="site-text" role="presentation">
@@ -939,7 +956,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224521964683" target="_blank" rel="noopener" aria-label="서동탄 파크시티 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-pt" aria-controls="panel-pt" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/pt-bath.jpg" width="966" height="725" loading="lazy" decoding="async" alt="동탄역 플라쎄 더 테라스 시공 후 욕실 전체 — 세면대와 변기, 샤워부스 주변을 새로 마감한 모습"></span>
             <span class="site-text" role="presentation">
@@ -950,7 +967,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223745466176" target="_blank" rel="noopener" aria-label="플라쎄 더 테라스 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-hm" aria-controls="panel-hm" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/hm-bath.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="힐스테이트몬테로이 3단지 시공 후 욕실 전체 — 세면대와 바닥 줄눈을 새로 마감한 모습"></span>
             <span class="site-text" role="presentation">
@@ -961,7 +978,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223722051564" target="_blank" rel="noopener" aria-label="몬테로이 3단지 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-hn" aria-controls="panel-hn" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/hn-living.jpg" width="966" height="725" loading="lazy" decoding="async" alt="감일푸르지오 마크베르 시공 후 거실 — 베이지 톤 타일 사이를 케라폭시 132번으로 마감한 모습"></span>
             <span class="site-text" role="presentation">
@@ -972,7 +989,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223192837827" target="_blank" rel="noopener" aria-label="하남 감일 마크베르 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-fs" aria-controls="panel-fs" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/fs-bath.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="화성 반짝이 줄눈 재시공 재시공 후 욕실 — 비앙코 대리석 타일 사이를 케라폭시 110번으로 새로 마감한 모습"></span>
             <span class="site-text" role="presentation">
@@ -983,7 +1000,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224303218417" target="_blank" rel="noopener" aria-label="화성 반짝이 재시공 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-gw" aria-controls="panel-gw" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/gw-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="과천 래미안슈르 십자 줄눈 마감 접사 — 케라폭시 112번"></span>
             <span class="site-text" role="presentation">
@@ -994,7 +1011,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224311070798" target="_blank" rel="noopener" aria-label="과천 래미안슈르 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ab" aria-controls="panel-ab" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ab-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="안산 브리파크자이 거실 바닥 — 케라폭시 110번으로 마감"></span>
             <span class="site-text" role="presentation">
@@ -1005,7 +1022,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223124005412" target="_blank" rel="noopener" aria-label="안산 브리파크자이 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-sj" aria-controls="panel-sj" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/sj-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="산성역 자이푸르지오 현관 바닥 — 케라폭시 114번으로 마감"></span>
             <span class="site-text" role="presentation">
@@ -1016,7 +1033,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223306191266" target="_blank" rel="noopener" aria-label="산성역 자이푸르지오 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-gd" aria-controls="panel-gd" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/gd-04.jpg" width="966" height="725" loading="lazy" decoding="async" alt="검단호수공원역 풍경채 어바니티 샤워부스 바닥 — 케라폭시로 마감"></span>
             <span class="site-text" role="presentation">
@@ -1027,7 +1044,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224520842508" target="_blank" rel="noopener" aria-label="검단 풍경채 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-wl" aria-controls="panel-wl" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/wl-04.jpg" width="966" height="725" loading="lazy" decoding="async" alt="검단 우미린 리버포레 욕실 바닥 — 케라폭시 132번으로 마감"></span>
             <span class="site-text" role="presentation">
@@ -1038,7 +1055,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223228400270" target="_blank" rel="noopener" aria-label="검단 우미린 리버포레 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-sb" aria-controls="panel-sb" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/sb-13.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="용인 성복역 롯데캐슬 시공 후 — 변기·샤워부스가 있는 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1049,7 +1066,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224334487229" target="_blank" rel="noopener" aria-label="용인 성복역 롯데캐슬 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-kp" aria-controls="panel-kp" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/kp-08.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="동탄 금강펜테리움 6차 시공 후 — 변기와 세면대가 있는 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1060,7 +1077,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224163345416" target="_blank" rel="noopener" aria-label="동탄 금강펜테리움 6차 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-bx" aria-controls="panel-bx" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/bx-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="북수원자이렉스비아 시공 후 — 욕실 바닥 케라폭시 132번"></span>
             <span class="site-text" role="presentation">
@@ -1071,7 +1088,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223430194548" target="_blank" rel="noopener" aria-label="북수원자이렉스비아 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-bd" aria-controls="panel-bd" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/bd-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="봉담 중흥S클래스 더센트럴 시공 후 — 욕실 전체 마감"></span>
             <span class="site-text" role="presentation">
@@ -1082,7 +1099,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223238603068" target="_blank" rel="noopener" aria-label="봉담 중흥 더센트럴 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-be" aria-controls="panel-be" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/be-14.jpg" width="966" height="725" loading="lazy" decoding="async" alt="봉담 중흥S클래스 에듀파크 시공 후 — 공용욕실 전체 112번"></span>
             <span class="site-text" role="presentation">
@@ -1093,7 +1110,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223219912097" target="_blank" rel="noopener" aria-label="봉담 중흥 에듀파크 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-wa" aria-controls="panel-wa" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/wa-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="하남 위례아너스포레 시공 후 — 욕실 전체 마감"></span>
             <span class="site-text" role="presentation">
@@ -1104,7 +1121,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223158053084" target="_blank" rel="noopener" aria-label="위례 아너스포레 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-tu" aria-controls="panel-tu" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/tu-06.jpg" width="966" height="725" loading="lazy" decoding="async" alt="화성 태안 우미린 시공 후 — 변기 옆 바닥 마감"></span>
             <span class="site-text" role="presentation">
@@ -1115,7 +1132,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223117100639" target="_blank" rel="noopener" aria-label="화성 태안 우미린 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-rl" aria-controls="panel-rl" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/rl-06.jpg" width="966" height="725" loading="lazy" decoding="async" alt="동탄역 시범 리슈빌 시공 전 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1126,7 +1143,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223112037979" target="_blank" rel="noopener" aria-label="동탄역 시범 리슈빌 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-lt" aria-controls="panel-lt" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/lt-14.jpg" width="966" height="725" loading="lazy" decoding="async" alt="오산 호반써밋 라테라스 시공 후 — 주방 쪽 바닥"></span>
             <span class="site-text" role="presentation">
@@ -1137,7 +1154,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223109008414" target="_blank" rel="noopener" aria-label="오산 호반써밋 라테라스 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-cp" aria-controls="panel-cp" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/cp-03.jpg" width="966" height="725" loading="lazy" decoding="async" alt="남양 시티프라디움 4차 시공 전 — 변기·욕실"></span>
             <span class="site-text" role="presentation">
@@ -1148,7 +1165,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223054985653" target="_blank" rel="noopener" aria-label="남양 시티프라디움 4차 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-px" aria-controls="panel-px" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/px-11.jpg" width="900" height="675" loading="lazy" decoding="async" alt="신동탄 포레자이 시공 후 — 바닥 줄눈 접사"></span>
             <span class="site-text" role="presentation">
@@ -1159,7 +1176,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223043700625" target="_blank" rel="noopener" aria-label="신동탄 포레자이 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-bl" aria-controls="panel-bl" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/bl-11.jpg" width="900" height="675" loading="lazy" decoding="async" alt="과천 벨라르테 시공 후 — 거실 전체 (132번)"></span>
             <span class="site-text" role="presentation">
@@ -1170,7 +1187,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223024682928" target="_blank" rel="noopener" aria-label="과천 벨라르테 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-fg" aria-controls="panel-fg" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/fg-08.jpg" width="900" height="675" loading="lazy" decoding="async" alt="포레나광교 제거 후 변기 주변"></span>
             <span class="site-text" role="presentation">
@@ -1181,7 +1198,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223013654054" target="_blank" rel="noopener" aria-label="포레나광교 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-pj" aria-controls="panel-pj" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/pj-14.jpg" width="900" height="675" loading="lazy" decoding="async" alt="평택 e편한세상 지제역 시공 후 — 배수구 마감"></span>
             <span class="site-text" role="presentation">
@@ -1192,7 +1209,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223001195604" target="_blank" rel="noopener" aria-label="평택 e편한세상 지제역 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-lk" aria-controls="panel-lk" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/lk-11.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광교 더샵 레이크시티 시공 후 — 십자 줄눈 접사"></span>
             <span class="site-text" role="presentation">
@@ -1203,7 +1220,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222791517758" target="_blank" rel="noopener" aria-label="광교 더샵 레이크시티 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-pa" aria-controls="panel-pa" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/pa-13.jpg" width="966" height="725" loading="lazy" decoding="async" alt="파주 중흥S클래스 시공 후 — 욕실 전체 2"></span>
             <span class="site-text" role="presentation">
@@ -1214,7 +1231,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222788789480" target="_blank" rel="noopener" aria-label="파주 중흥S클래스 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ht" aria-controls="panel-ht" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ht-09.jpg" width="966" height="725" loading="lazy" decoding="async" alt="화성 향남 단독주택 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1225,7 +1242,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222725326979" target="_blank" rel="noopener" aria-label="화성 향남 단독주택 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ma" aria-controls="panel-ma" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ma-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="화성 향남 모아엘가 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1236,7 +1253,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222719962389" target="_blank" rel="noopener" aria-label="화성 향남 모아엘가 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-cc" aria-controls="panel-cc" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/cc-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="수원 천천푸르지오 시공 후 — 베란다 바닥"></span>
             <span class="site-text" role="presentation">
@@ -1247,7 +1264,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222714832398" target="_blank" rel="noopener" aria-label="수원 천천푸르지오 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-il" aria-controls="panel-il" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/il-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="일산 자이 2차 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1258,7 +1275,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222711403441" target="_blank" rel="noopener" aria-label="일산 자이 2차 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-od" aria-controls="panel-od" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/od-11.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="화성 오산동 주택 시공 후 — 욕실 바닥 전체"></span>
             <span class="site-text" role="presentation">
@@ -1269,7 +1286,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222683058685" target="_blank" rel="noopener" aria-label="화성 오산동 주택 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-mg" aria-controls="panel-mg" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/mg-09.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="안양 목련아파트 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1280,7 +1297,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222578797960" target="_blank" rel="noopener" aria-label="안양 목련아파트 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-cs" aria-controls="panel-cs" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/cs-10.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="철산 센트럴 푸르지오 시공 후 — 안방화장실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1291,7 +1308,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222576466576" target="_blank" rel="noopener" aria-label="철산 센트럴 푸르지오 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ms" aria-controls="panel-ms" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ms-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="미사역 파라곤 시공 후 — 거실화장실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1302,7 +1319,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222543356639" target="_blank" rel="noopener" aria-label="미사역 파라곤 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gg" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-wm" aria-controls="panel-wm" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/wm-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="판교 원마을 3단지 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1313,7 +1330,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222462326037" target="_blank" rel="noopener" aria-label="판교 원마을 3단지 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ss" aria-controls="panel-ss" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ss-bath.jpg" width="966" height="725" loading="lazy" decoding="async" alt="서산 금호어울림 에듀퍼스트 시공 후 욕실 바닥 — 변기와 배수구 주변 줄눈을 새로 마감한 모습"></span>
             <span class="site-text" role="presentation">
@@ -1324,7 +1341,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224438445695" target="_blank" rel="noopener" aria-label="서산 금호어울림 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ej" aria-controls="panel-ej" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ej-living.jpg" width="966" height="725" loading="lazy" decoding="async" alt="엘리프세종 산울마을 8단지 시공 후 거실 — 대형 타일 줄눈을 케라폭시 110번으로 마감한 모습"></span>
             <span class="site-text" role="presentation">
@@ -1335,7 +1352,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223755818245" target="_blank" rel="noopener" aria-label="엘리프세종 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-cj" aria-controls="panel-cj" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/cj-05.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="청주 호반써밋 브룩사이드 현관 — 케라폭시 114번으로 마감"></span>
             <span class="site-text" role="presentation">
@@ -1346,7 +1363,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223190896838" target="_blank" rel="noopener" aria-label="청주 호반써밋 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ns" aria-controls="panel-ns" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ns-06.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="논산 단독주택 공용욕실 — 케라폭시 113번으로 마감"></span>
             <span class="site-text" role="presentation">
@@ -1357,7 +1374,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223770798196" target="_blank" rel="noopener" aria-label="논산 단독주택 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-np" aria-controls="panel-np" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/np-04.jpg" width="966" height="725" loading="lazy" decoding="async" alt="내포 반도유보라마크에디션 현관 바닥 — 케라폭시 110번으로 마감"></span>
             <span class="site-text" role="presentation">
@@ -1368,7 +1385,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223759728999" target="_blank" rel="noopener" aria-label="내포 반도유보라 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-dj" aria-controls="panel-dj" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/dj-06.jpg" width="966" height="725" loading="lazy" decoding="async" alt="대전 리더스시티 현관 바닥 — 케라폭시 110번으로 마감"></span>
             <span class="site-text" role="presentation">
@@ -1379,7 +1396,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223747844224" target="_blank" rel="noopener" aria-label="대전 리더스시티 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-gr" aria-controls="panel-gr" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/gr-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 더샵 그리니티 시공 후 — 욕실 바닥 전체 마감"></span>
             <span class="site-text" role="presentation">
@@ -1390,7 +1407,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224162006766" target="_blank" rel="noopener" aria-label="청주 더샵 그리니티 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ds" aria-controls="panel-ds" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ds-14.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="대전 둔산 자이 시공 후 — 안방욕실 전체 마감"></span>
             <span class="site-text" role="presentation">
@@ -1401,7 +1418,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224112412553" target="_blank" rel="noopener" aria-label="대전 둔산 자이 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ct" aria-controls="panel-ct" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ct-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="대전 센트럴 자이 시공 후 — 변기 주변 마감"></span>
             <span class="site-text" role="presentation">
@@ -1412,7 +1429,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223719397827" target="_blank" rel="noopener" aria-label="대전 센트럴 자이 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-sc" aria-controls="panel-sc" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/sc-11.jpg" width="966" height="725" loading="lazy" decoding="async" alt="아산 더샵센트로 시공 후 — 욕실 전체 마감"></span>
             <span class="site-text" role="presentation">
@@ -1423,7 +1440,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223282098336" target="_blank" rel="noopener" aria-label="아산 더샵센트로 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-dy" aria-controls="panel-dy" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/dy-12.jpg" width="966" height="725" loading="lazy" decoding="async" alt="단양 이편한세상 리버비스타 시공 후 — 벽 줄눈 접사"></span>
             <span class="site-text" role="presentation">
@@ -1434,7 +1451,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223226700760" target="_blank" rel="noopener" aria-label="단양 이편한세상 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-sh" aria-controls="panel-sh" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/sh-07.jpg" width="900" height="675" loading="lazy" decoding="async" alt="대전 서한이다음 거실 밑작업 후 바닥"></span>
             <span class="site-text" role="presentation">
@@ -1445,7 +1462,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223022431946" target="_blank" rel="noopener" aria-label="대전 서한이다음 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ah" aria-controls="panel-ah" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ah-12.jpg" width="900" height="675" loading="lazy" decoding="async" alt="아산 탕정하늘채 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1456,7 +1473,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222995632330" target="_blank" rel="noopener" aria-label="아산 탕정하늘채 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-di" aria-controls="panel-di" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/di-09.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="대전 아이파크 2단지 시공 후 — 현관 (130번)"></span>
             <span class="site-text" role="presentation">
@@ -1467,7 +1484,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222579826420" target="_blank" rel="noopener" aria-label="대전 아이파크 2단지 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-fp" aria-controls="panel-fp" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/fp-11.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 더샵 퍼스트파크 시공 후 — 공용욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1478,7 +1495,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222307921527" target="_blank" rel="noopener" aria-label="청주 더샵 퍼스트파크 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-tb" aria-controls="panel-tb" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/tb-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="세종 템바보드 욕실 시공 후 — 줄눈 접사 (130번)"></span>
             <span class="site-text" role="presentation">
@@ -1489,7 +1506,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222259693828" target="_blank" rel="noopener" aria-label="세종 템바보드 욕실 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-sp" aria-controls="panel-sp" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/sp-09.jpg" width="900" height="675" loading="lazy" decoding="async" alt="서산 푸르지오 더 센트럴 시공 후 — 거실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1500,7 +1517,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223008662607" target="_blank" rel="noopener" aria-label="서산 푸르지오 더 센트럴 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ca-10.jpg" width="900" height="675" loading="lazy" decoding="async" alt="천안 동남구 아파트 시공 후 — 욕실 전체 2"></span>
             <span class="site-text" role="presentation">
@@ -1511,7 +1528,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222994410107" target="_blank" rel="noopener" aria-label="천안 동남구 아파트 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-bi" aria-controls="panel-bi" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/bi-11.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 봉명아이파크 시공 후 — 욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1522,7 +1539,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222360775771" target="_blank" rel="noopener" aria-label="청주 봉명아이파크 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="chung" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-hc" aria-controls="panel-hc" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/hc-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="힐스테이트 천안 시공 후 — 공용욕실 전체"></span>
             <span class="site-text" role="presentation">
@@ -1533,7 +1550,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222299923542" target="_blank" rel="noopener" aria-label="힐스테이트 천안 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gw" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gw" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-gn" aria-controls="panel-gn" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/gn-06.jpg" width="966" height="725" loading="lazy" decoding="async" alt="강릉 자이파인베뉴 공용욕실 바닥 — 케라폭시 113번으로 마감"></span>
             <span class="site-text" role="presentation">
@@ -1544,7 +1561,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223664381076" target="_blank" rel="noopener" aria-label="강릉 자이파인베뉴 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gw" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gw" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-wj" aria-controls="panel-wj" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/wj-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="원주 혁신도시 풍경채 현관 바닥 — 케라폭시 114번으로 마감"></span>
             <span class="site-text" role="presentation">
@@ -1555,7 +1572,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223068766279" target="_blank" rel="noopener" aria-label="원주 혁신도시 풍경채 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gw" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gw" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ls" aria-controls="panel-ls" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ls-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="강릉 롯데캐슬 시그니처 시공 후 — 공용욕실 바닥 112번 마감"></span>
             <span class="site-text" role="presentation">
@@ -1566,7 +1583,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223716900397" target="_blank" rel="noopener" aria-label="강릉 롯데캐슬 시그니처 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
-        <article class="site-card" data-region="gw" role="presentation">
+        <article class="site-card" data-job="kerapoxy" data-region="gw" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-ww" aria-controls="panel-ww" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/ww-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="평창 진부 웰라움 시공 후 — 욕실 전체 마감"></span>
             <span class="site-text" role="presentation">
@@ -1576,6 +1593,116 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
             </span>
           </button>
           <a class="site-blog" href="https://m.blog.naver.com/sunnywp/223294179069" target="_blank" rel="noopener" aria-label="평창 진부 웰라움 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="silicon" data-region="" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-if" aria-controls="panel-if" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/if-01.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 현관 복도 전체"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">인테리어 마감 실리콘</span>
+              <span class="tab-sub">지역 미표기 · 대형 주택 마감</span>
+              <span class="site-count">지역 미표기</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222833202972" target="_blank" rel="noopener" aria-label="인테리어 마감 실리콘 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="silicon" data-region="" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-sk" aria-controls="panel-sk" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/sk-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 후 — 싱크대 상판"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">주방 싱크대 실리콘</span>
+              <span class="tab-sub">지역 미표기 · 주방 실리콘 재시공</span>
+              <span class="site-count">지역 미표기</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222831907901" target="_blank" rel="noopener" aria-label="주방 싱크대 실리콘 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="silicon" data-region="seoul" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-tm" aria-controls="panel-tm" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/tm-04.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 라운드 템바보드 하단"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">광진 자양동 템바보드</span>
+              <span class="tab-sub">서울 광진 · 인테리어 마감</span>
+              <span class="site-count">서울</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222415868639" target="_blank" rel="noopener" aria-label="광진 자양동 템바보드 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="silicon" data-region="gg" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-sn" aria-controls="panel-sn" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/sn-07.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 후 — 욕조"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">향남 신명스카이뷰</span>
+              <span class="tab-sub">경기 화성 · 화장실 실리콘 재시공</span>
+              <span class="site-count">경기·인천</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222182584980" target="_blank" rel="noopener" aria-label="향남 신명스카이뷰 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="silicon" data-region="gg" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-by" aria-controls="panel-by" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/by-09.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 후 — 욕조 전체"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">향남 부영7단지</span>
+              <span class="tab-sub">경기 화성 · 욕실 실리콘 재시공</span>
+              <span class="site-count">경기·인천</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222157293199" target="_blank" rel="noopener" aria-label="향남 부영7단지 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="silicon" data-region="seoul" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-sg" aria-controls="panel-sg" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/sg-06.jpg" width="900" height="675" loading="lazy" decoding="async" alt="강동 삼익그린 시공 후 — 욕조"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">강동 삼익그린</span>
+              <span class="tab-sub">서울 강동 · 인테리어 마감</span>
+              <span class="site-count">서울</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222150720199" target="_blank" rel="noopener" aria-label="강동 삼익그린 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="silicon" data-region="gg" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-sm" aria-controls="panel-sm" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/sm-11.jpg" width="960" height="720" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 후 — 거실욕실 욕조"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">화성 송산 한승미메이드</span>
+              <span class="tab-sub">경기 화성 · 욕실 실리콘 재시공</span>
+              <span class="site-count">경기·인천</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222144711189" target="_blank" rel="noopener" aria-label="화성 송산 한승미메이드 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="silicon" data-region="gg" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-gy" aria-controls="panel-gy" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/gy-10.jpg" width="960" height="720" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 후 — 욕조"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">고양 원흥 도래울4단지</span>
+              <span class="tab-sub">경기 고양 · 욕실·주방 실리콘 재시공</span>
+              <span class="site-count">경기·인천</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222139506336" target="_blank" rel="noopener" aria-label="고양 원흥 도래울4단지 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="silicon" data-region="gg" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-yu" aria-controls="panel-yu" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/yu-09.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 후 — 욕조 전체"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">용인 수지 e편한세상</span>
+              <span class="tab-sub">경기 용인 · 욕실·주방 실리콘 재시공</span>
+              <span class="site-count">경기·인천</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222129919477" target="_blank" rel="noopener" aria-label="용인 수지 e편한세상 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="silicon" data-region="gg" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-hg" aria-controls="panel-hg" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/hg-11.jpg" width="960" height="720" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 후 — 욕조 전체"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">수원 광교 호반가든하임</span>
+              <span class="tab-sub">경기 수원 · 욕실 실리콘 재시공</span>
+              <span class="site-count">경기·인천</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/222121553099" target="_blank" rel="noopener" aria-label="수원 광교 호반가든하임 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
         </article>
       </div>
 
@@ -7069,6 +7196,566 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
             </button>
           </div>
         </div>
+        <div class="panel" id="panel-if" role="tabpanel" aria-labelledby="tab-if" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>인테리어 마감 실리콘</strong> · 대형 주택 전체 마감 (템바보드·몰딩·걸레받이·욕실 코너) · 2022.07</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/222833202972" target="_blank" rel="noopener" aria-label="인테리어 마감 실리콘 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--after" type="button" data-src="img/if-01.jpg" data-title="인테리어 마감 실리콘 · 현관" data-tag="시공 후" data-desc="시공 후 — 현관 복도 전체">
+              <img src="img/if-01.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 현관 복도 전체">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">현관 복도 전체</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-02.jpg" data-title="인테리어 마감 실리콘 · 걸레받이" data-tag="시공 후" data-desc="시공 후 — 대리석 바닥과 걸레받이">
+              <img src="img/if-02.jpg" width="966" height="725" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 대리석 바닥과 걸레받이">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">걸레받이</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-03.jpg" data-title="인테리어 마감 실리콘 · 걸레받이" data-tag="시공 후" data-desc="시공 후 — 걸레받이 코너">
+              <img src="img/if-03.jpg" width="966" height="725" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 걸레받이 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">걸레받이 코너</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-04.jpg" data-title="인테리어 마감 실리콘 · 걸레받이" data-tag="시공 후" data-desc="시공 후 — 문틀 옆 걸레받이">
+              <img src="img/if-04.jpg" width="966" height="725" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 문틀 옆 걸레받이">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">문틀 옆 걸레받이</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-05.jpg" data-title="인테리어 마감 실리콘 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 템바보드 하단 마감">
+              <img src="img/if-05.jpg" width="966" height="725" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 템바보드 하단 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">템바보드 하단</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-06.jpg" data-title="인테리어 마감 실리콘 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 라운드 템바보드 하단">
+              <img src="img/if-06.jpg" width="966" height="725" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 라운드 템바보드 하단">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">라운드 템바보드</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-07.jpg" data-title="인테리어 마감 실리콘 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 템바보드와 마루 이음매">
+              <img src="img/if-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 템바보드와 마루 이음매">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">템바보드·마루</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-08.jpg" data-title="인테리어 마감 실리콘 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 방문 옆 템바보드 몰딩">
+              <img src="img/if-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 방문 옆 템바보드 몰딩">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">방문 옆 몰딩</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-09.jpg" data-title="인테리어 마감 실리콘 · 욕실" data-tag="시공 후" data-desc="시공 후 — 욕실 바닥과 변기 주변">
+              <img src="img/if-09.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 욕실 바닥과 변기 주변">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕실 바닥</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-10.jpg" data-title="인테리어 마감 실리콘 · 욕실" data-tag="시공 후" data-desc="시공 후 — 욕실 벽면 타일과 문틀">
+              <img src="img/if-10.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 욕실 벽면 타일과 문틀">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕실 벽면</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-11.jpg" data-title="인테리어 마감 실리콘 · 욕실" data-tag="시공 후" data-desc="시공 후 — 욕실 벽 타일 코너">
+              <img src="img/if-11.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 욕실 벽 타일 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">벽 타일 코너</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/if-12.jpg" data-title="인테리어 마감 실리콘 · 욕실" data-tag="시공 후" data-desc="시공 후 — 욕실 천장 몰딩과 코너">
+              <img src="img/if-12.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="인테리어 마감 실리콘 시공 후 — 욕실 천장 몰딩과 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">천장 몰딩 코너</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="panel-sk" role="tabpanel" aria-labelledby="tab-sk" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>주방 싱크대 실리콘 재시공</strong> · 싱크대·가스레인지 주변 변색 실리콘 제거 후 바이오실리콘 마감 · 2022.07</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/222831907901" target="_blank" rel="noopener" aria-label="주방 싱크대 실리콘 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/sk-01.jpg" data-title="주방 싱크대 실리콘 · 가스레인지" data-tag="시공 전" data-desc="시공 전 — 가스레인지 옆 벽면 실리콘">
+              <img src="img/sk-01.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 전 — 가스레인지 옆 벽면 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">가스레인지 옆 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sk-02.jpg" data-title="주방 싱크대 실리콘 · 창틀" data-tag="시공 전" data-desc="시공 전 — 창틀 아래 벽면 실리콘">
+              <img src="img/sk-02.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 전 — 창틀 아래 벽면 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">창틀 아래 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sk-03.jpg" data-title="주방 싱크대 실리콘 · 싱크대" data-tag="시공 전" data-desc="시공 전 — 싱크대 상판 실리콘">
+              <img src="img/sk-03.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 전 — 싱크대 상판 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">싱크대 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sk-04.jpg" data-title="주방 싱크대 실리콘 · 주방 벽" data-tag="시공 전" data-desc="시공 전 — 주방 벽면 줄눈">
+              <img src="img/sk-04.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 전 — 주방 벽면 줄눈">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">주방 벽 줄눈 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sk-05.jpg" data-title="주방 싱크대 실리콘 · 주방 벽" data-tag="시공 전" data-desc="시공 전 — 주방 벽 모서리 실리콘">
+              <img src="img/sk-05.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 전 — 주방 벽 모서리 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">벽 모서리 · 시공 전</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sk-06.jpg" data-title="주방 싱크대 실리콘 · 가스레인지" data-tag="시공 후" data-desc="시공 후 — 가스레인지 옆 벽면">
+              <img src="img/sk-06.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 후 — 가스레인지 옆 벽면">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">가스레인지 옆 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sk-07.jpg" data-title="주방 싱크대 실리콘 · 선반" data-tag="시공 후" data-desc="시공 후 — 선반 위 실리콘">
+              <img src="img/sk-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 후 — 선반 위 실리콘">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">선반 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sk-08.jpg" data-title="주방 싱크대 실리콘 · 싱크대" data-tag="시공 후" data-desc="시공 후 — 싱크대 상판">
+              <img src="img/sk-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 후 — 싱크대 상판">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">싱크대 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sk-09.jpg" data-title="주방 싱크대 실리콘 · 주방 벽" data-tag="시공 후" data-desc="시공 후 — 주방 벽면">
+              <img src="img/sk-09.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 후 — 주방 벽면">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">주방 벽 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sk-10.jpg" data-title="주방 싱크대 실리콘 · 주방 벽" data-tag="시공 후" data-desc="시공 후 — 주방 벽 타일">
+              <img src="img/sk-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 후 — 주방 벽 타일">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">벽 타일 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sk-11.jpg" data-title="주방 싱크대 실리콘 · 싱크대" data-tag="시공 후" data-desc="시공 후 — 싱크대·창틀 주변">
+              <img src="img/sk-11.jpg" width="966" height="898" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 후 — 싱크대·창틀 주변">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">싱크대·창틀 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sk-12.jpg" data-title="주방 싱크대 실리콘 · 가스레인지" data-tag="시공 후" data-desc="시공 후 — 가스레인지 주변 마감">
+              <img src="img/sk-12.jpg" width="966" height="725" loading="lazy" decoding="async" alt="주방 싱크대 실리콘 시공 후 — 가스레인지 주변 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">가스레인지 · 시공 후</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="panel-tm" role="tabpanel" aria-labelledby="tab-tm" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>서울 광진구 자양동</strong> · 인테리어 마감 (원형·라운드 템바보드 화이트 실리콘) · 2021.07</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/222415868639" target="_blank" rel="noopener" aria-label="광진 자양동 템바보드 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--after" type="button" data-src="img/tm-01.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 직선 템바보드 하단 마감">
+              <img src="img/tm-01.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 직선 템바보드 하단 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">템바보드 하단</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-02.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 템바보드 코너 마감">
+              <img src="img/tm-02.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 템바보드 코너 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">템바보드 코너</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-03.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 템바보드와 벽면 이음매">
+              <img src="img/tm-03.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 템바보드와 벽면 이음매">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">벽면 이음매</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-04.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 라운드 템바보드 하단">
+              <img src="img/tm-04.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 라운드 템바보드 하단">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">라운드 템바보드</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-05.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 원형 템바보드 하단">
+              <img src="img/tm-05.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 원형 템바보드 하단">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">원형 템바보드</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-06.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 템바보드 안쪽 코너">
+              <img src="img/tm-06.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 템바보드 안쪽 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">안쪽 코너</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-07.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 템바보드 상단 라인">
+              <img src="img/tm-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 템바보드 상단 라인">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">상단 라인</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-08.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 템바보드 마감 접사">
+              <img src="img/tm-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 템바보드 마감 접사">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">마감 접사</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-09.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 라운드 템바보드 마감">
+              <img src="img/tm-09.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 라운드 템바보드 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">라운드 마감</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-10.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 템바보드와 바닥 이음매">
+              <img src="img/tm-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 템바보드와 바닥 이음매">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">바닥 이음매</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-11.jpg" data-title="광진 자양동 템바보드 · 템바보드" data-tag="시공 후" data-desc="시공 후 — 곡면 템바보드 마감">
+              <img src="img/tm-11.jpg" width="966" height="725" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 곡면 템바보드 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">곡면 템바보드</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/tm-12.jpg" data-title="광진 자양동 템바보드 · 복도" data-tag="시공 후" data-desc="시공 후 — 복도 전체">
+              <img src="img/tm-12.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="광진 자양동 템바보드 시공 후 — 복도 전체">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">복도 전체</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="panel-sn" role="tabpanel" aria-labelledby="tab-sn" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>경기 화성 향남 신명스카이뷰</strong> · 거실·안방 화장실 실리콘 재시공 (욕조·세면대·젠다이) · 2020.12</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/222182584980" target="_blank" rel="noopener" aria-label="향남 신명스카이뷰 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/sn-01.jpg" data-title="향남 신명스카이뷰 · 욕조" data-tag="시공 전" data-desc="시공 전 — 거실욕실 욕조와 타일">
+              <img src="img/sn-01.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 전 — 거실욕실 욕조와 타일">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sn-02.jpg" data-title="향남 신명스카이뷰 · 욕조" data-tag="시공 전" data-desc="시공 전 — 욕조 상단 실리콘">
+              <img src="img/sn-02.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 전 — 욕조 상단 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 상단 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sn-03.jpg" data-title="향남 신명스카이뷰 · 욕조" data-tag="시공 전" data-desc="시공 전 — 욕조 하단 실리콘">
+              <img src="img/sn-03.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 전 — 욕조 하단 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 하단 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sn-04.jpg" data-title="향남 신명스카이뷰 · 욕실 선반" data-tag="시공 전" data-desc="시공 전 — 욕실 선반 실리콘">
+              <img src="img/sn-04.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 전 — 욕실 선반 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕실 선반 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sn-05.jpg" data-title="향남 신명스카이뷰 · 안방욕실" data-tag="시공 전" data-desc="시공 전 — 안방욕실 전체">
+              <img src="img/sn-05.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 전 — 안방욕실 전체">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">안방욕실 · 시공 전</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sn-06.jpg" data-title="향남 신명스카이뷰 · 욕조" data-tag="시공 후" data-desc="시공 후 — 욕조 코너">
+              <img src="img/sn-06.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 후 — 욕조 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 코너 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sn-07.jpg" data-title="향남 신명스카이뷰 · 욕조" data-tag="시공 후" data-desc="시공 후 — 욕조">
+              <img src="img/sn-07.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 후 — 욕조">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sn-08.jpg" data-title="향남 신명스카이뷰 · 세면대" data-tag="시공 후" data-desc="시공 후 — 세면대">
+              <img src="img/sn-08.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 후 — 세면대">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">세면대 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sn-09.jpg" data-title="향남 신명스카이뷰 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 안방욕실 바닥 코너">
+              <img src="img/sn-09.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 후 — 안방욕실 바닥 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">바닥 코너 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sn-10.jpg" data-title="향남 신명스카이뷰 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 안방욕실 세면대">
+              <img src="img/sn-10.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 후 — 안방욕실 세면대">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">안방 세면대 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sn-11.jpg" data-title="향남 신명스카이뷰 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 안방욕실 전체">
+              <img src="img/sn-11.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 후 — 안방욕실 전체">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">안방욕실 전체 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sn-12.jpg" data-title="향남 신명스카이뷰 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 안방욕실 변기 주변">
+              <img src="img/sn-12.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 신명스카이뷰 시공 후 — 안방욕실 변기 주변">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">변기 주변 · 시공 후</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="panel-by" role="tabpanel" aria-labelledby="tab-by" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>경기 화성 향남 부영7단지</strong> · 거실·안방 화장실 실리콘 재시공 (욕조·세면대·젠다이) · 2020.11</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/222157293199" target="_blank" rel="noopener" aria-label="향남 부영7단지 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/by-01.jpg" data-title="향남 부영7단지 · 욕조" data-tag="시공 전" data-desc="시공 전 — 욕조 상단 실리콘">
+              <img src="img/by-01.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 전 — 욕조 상단 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 상단 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/by-02.jpg" data-title="향남 부영7단지 · 욕조" data-tag="시공 전" data-desc="시공 전 — 욕조 코너">
+              <img src="img/by-02.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 전 — 욕조 코너">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 코너 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/by-03.jpg" data-title="향남 부영7단지 · 욕조" data-tag="시공 전" data-desc="시공 전 — 욕조 하단">
+              <img src="img/by-03.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 전 — 욕조 하단">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 하단 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/by-04.jpg" data-title="향남 부영7단지 · 세면대" data-tag="시공 전" data-desc="시공 전 — 세면대·젠다이">
+              <img src="img/by-04.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 전 — 세면대·젠다이">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">세면대 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/by-05.jpg" data-title="향남 부영7단지 · 안방" data-tag="시공 전" data-desc="시공 전 — 안방 세면대·젠다이">
+              <img src="img/by-05.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 전 — 안방 세면대·젠다이">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">안방 세면대 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/by-06.jpg" data-title="향남 부영7단지 · 안방" data-tag="시공 전" data-desc="시공 전 — 안방 욕조 상단">
+              <img src="img/by-06.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 전 — 안방 욕조 상단">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">안방 욕조 · 시공 전</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/by-07.jpg" data-title="향남 부영7단지 · 세면대" data-tag="시공 후" data-desc="시공 후 — 세면대·젠다이">
+              <img src="img/by-07.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 후 — 세면대·젠다이">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">세면대·젠다이 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/by-08.jpg" data-title="향남 부영7단지 · 욕조" data-tag="시공 후" data-desc="시공 후 — 욕조">
+              <img src="img/by-08.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 후 — 욕조">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/by-09.jpg" data-title="향남 부영7단지 · 욕조" data-tag="시공 후" data-desc="시공 후 — 욕조 전체">
+              <img src="img/by-09.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 후 — 욕조 전체">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 전체 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/by-10.jpg" data-title="향남 부영7단지 · 안방" data-tag="시공 후" data-desc="시공 후 — 안방 세면대">
+              <img src="img/by-10.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 후 — 안방 세면대">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">안방 세면대 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/by-11.jpg" data-title="향남 부영7단지 · 안방" data-tag="시공 후" data-desc="시공 후 — 안방 젠다이">
+              <img src="img/by-11.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 후 — 안방 젠다이">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">안방 젠다이 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/by-12.jpg" data-title="향남 부영7단지 · 안방" data-tag="시공 후" data-desc="시공 후 — 안방 세면대 수전">
+              <img src="img/by-12.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향남 부영7단지 시공 후 — 안방 세면대 수전">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">안방 수전 · 시공 후</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="panel-sg" role="tabpanel" aria-labelledby="tab-sg" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>서울 강동구 명일동 삼익그린아파트</strong> · 인테리어 마감 실리콘 (안방·거실욕실 욕조·젠다이·코너) · 2020.11</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/222150720199" target="_blank" rel="noopener" aria-label="강동 삼익그린 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/sg-01.jpg" data-title="강동 삼익그린 · 안방욕실" data-tag="시공 전" data-desc="시공 전 — 안방욕실 세면대·변기">
+              <img src="img/sg-01.jpg" width="900" height="675" loading="lazy" decoding="async" alt="강동 삼익그린 시공 전 — 안방욕실 세면대·변기">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">안방욕실 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sg-02.jpg" data-title="강동 삼익그린 · 안방욕실" data-tag="시공 전" data-desc="시공 전 — 안방욕실 선반 실리콘">
+              <img src="img/sg-02.jpg" width="900" height="675" loading="lazy" decoding="async" alt="강동 삼익그린 시공 전 — 안방욕실 선반 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">선반 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sg-03.jpg" data-title="강동 삼익그린 · 안방욕실" data-tag="시공 전" data-desc="시공 전 — 욕조 코너">
+              <img src="img/sg-03.jpg" width="900" height="675" loading="lazy" decoding="async" alt="강동 삼익그린 시공 전 — 욕조 코너">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 코너 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sg-04.jpg" data-title="강동 삼익그린 · 안방욕실" data-tag="시공 전" data-desc="시공 전 — 젠다이·선반">
+              <img src="img/sg-04.jpg" width="900" height="675" loading="lazy" decoding="async" alt="강동 삼익그린 시공 전 — 젠다이·선반">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">젠다이 · 시공 전</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sg-05.jpg" data-title="강동 삼익그린 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 욕조 코너">
+              <img src="img/sg-05.jpg" width="900" height="675" loading="lazy" decoding="async" alt="강동 삼익그린 시공 후 — 욕조 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 코너 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sg-06.jpg" data-title="강동 삼익그린 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 욕조">
+              <img src="img/sg-06.jpg" width="900" height="675" loading="lazy" decoding="async" alt="강동 삼익그린 시공 후 — 욕조">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sg-07.jpg" data-title="강동 삼익그린 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 욕조 코너">
+              <img src="img/sg-07.jpg" width="900" height="675" loading="lazy" decoding="async" alt="강동 삼익그린 시공 후 — 욕조 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 코너 2 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sg-08.jpg" data-title="강동 삼익그린 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 젠다이·세면대">
+              <img src="img/sg-08.jpg" width="900" height="675" loading="lazy" decoding="async" alt="강동 삼익그린 시공 후 — 젠다이·세면대">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">젠다이·세면대 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sg-09.jpg" data-title="강동 삼익그린 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 욕조 상단">
+              <img src="img/sg-09.jpg" width="900" height="675" loading="lazy" decoding="async" alt="강동 삼익그린 시공 후 — 욕조 상단">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 상단 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sg-10.jpg" data-title="강동 삼익그린 · 거실욕실" data-tag="시공 후" data-desc="시공 후 — 거실욕실 선반 코너">
+              <img src="img/sg-10.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="강동 삼익그린 시공 후 — 거실욕실 선반 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">선반 코너 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sg-11.jpg" data-title="강동 삼익그린 · 거실욕실" data-tag="시공 후" data-desc="시공 후 — 거실욕실 벽 코너">
+              <img src="img/sg-11.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="강동 삼익그린 시공 후 — 거실욕실 벽 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">벽 코너 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sg-12.jpg" data-title="강동 삼익그린 · 거실욕실" data-tag="시공 후" data-desc="시공 후 — 거실욕실 벽면">
+              <img src="img/sg-12.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="강동 삼익그린 시공 후 — 거실욕실 벽면">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">벽면 · 시공 후</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="panel-sm" role="tabpanel" aria-labelledby="tab-sm" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>경기 화성 송산 한승미메이드아파트</strong> · 거실·안방 화장실 실리콘 재시공 (욕조·세면대·샤워부스) · 2020.11</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/222144711189" target="_blank" rel="noopener" aria-label="화성 송산 한승미메이드 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/sm-01.jpg" data-title="화성 송산 한승미메이드 · 안방욕실" data-tag="시공 전" data-desc="시공 전 — 안방 세면대·젠다이">
+              <img src="img/sm-01.jpg" width="960" height="720" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 전 — 안방 세면대·젠다이">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">세면대·젠다이 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sm-02.jpg" data-title="화성 송산 한승미메이드 · 안방욕실" data-tag="시공 전" data-desc="시공 전 — 안방 세면대 수전">
+              <img src="img/sm-02.jpg" width="960" height="720" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 전 — 안방 세면대 수전">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">세면대 수전 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sm-03.jpg" data-title="화성 송산 한승미메이드 · 안방욕실" data-tag="시공 전" data-desc="시공 전 — 안방 샤워부스 문">
+              <img src="img/sm-03.jpg" width="720" height="960" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 전 — 안방 샤워부스 문">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">샤워부스 문 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sm-04.jpg" data-title="화성 송산 한승미메이드 · 거실욕실" data-tag="시공 전" data-desc="시공 전 — 거실욕실 욕조 하단">
+              <img src="img/sm-04.jpg" width="960" height="720" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 전 — 거실욕실 욕조 하단">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 하단 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sm-05.jpg" data-title="화성 송산 한승미메이드 · 거실욕실" data-tag="시공 전" data-desc="시공 전 — 거실욕실 욕조 코너">
+              <img src="img/sm-05.jpg" width="960" height="720" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 전 — 거실욕실 욕조 코너">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 코너 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/sm-06.jpg" data-title="화성 송산 한승미메이드 · 거실욕실" data-tag="시공 전" data-desc="시공 전 — 거실욕실 세면대">
+              <img src="img/sm-06.jpg" width="960" height="720" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 전 — 거실욕실 세면대">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">세면대 · 시공 전</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/sm-07.jpg" data-title="화성 송산 한승미메이드 · 거실욕실" data-tag="밑작업" data-desc="밑작업 — 제거한 실리콘">
+              <img src="img/sm-07.jpg" width="960" height="720" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 밑작업 — 제거한 실리콘">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">제거한 실리콘</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sm-08.jpg" data-title="화성 송산 한승미메이드 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 안방 샤워부스 코너">
+              <img src="img/sm-08.jpg" width="720" height="960" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 후 — 안방 샤워부스 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">샤워부스 코너 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sm-09.jpg" data-title="화성 송산 한승미메이드 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 안방 샤워부스 선반">
+              <img src="img/sm-09.jpg" width="720" height="960" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 후 — 안방 샤워부스 선반">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">샤워부스 선반 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sm-10.jpg" data-title="화성 송산 한승미메이드 · 안방욕실" data-tag="시공 후" data-desc="시공 후 — 안방 세면대">
+              <img src="img/sm-10.jpg" width="960" height="720" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 후 — 안방 세면대">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">세면대 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sm-11.jpg" data-title="화성 송산 한승미메이드 · 거실욕실" data-tag="시공 후" data-desc="시공 후 — 거실욕실 욕조">
+              <img src="img/sm-11.jpg" width="960" height="720" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 후 — 거실욕실 욕조">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/sm-12.jpg" data-title="화성 송산 한승미메이드 · 거실욕실" data-tag="시공 후" data-desc="시공 후 — 거실욕실 세면대·변기">
+              <img src="img/sm-12.jpg" width="960" height="720" loading="lazy" decoding="async" alt="화성 송산 한승미메이드 시공 후 — 거실욕실 세면대·변기">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">세면대·변기 · 시공 후</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="panel-gy" role="tabpanel" aria-labelledby="tab-gy" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>경기 고양시 원흥 도래울마을 4단지</strong> · 화장실·주방 실리콘 재시공 (샤워부스·욕조·싱크대) · 2020.11</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/222139506336" target="_blank" rel="noopener" aria-label="고양 원흥 도래울4단지 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/gy-01.jpg" data-title="고양 원흥 도래울4단지 · 샤워부스" data-tag="시공 전" data-desc="시공 전 — 샤워부스 문">
+              <img src="img/gy-01.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 전 — 샤워부스 문">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">샤워부스 문 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/gy-02.jpg" data-title="고양 원흥 도래울4단지 · 샤워부스" data-tag="시공 전" data-desc="시공 전 — 샤워부스 바닥">
+              <img src="img/gy-02.jpg" width="960" height="720" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 전 — 샤워부스 바닥">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">샤워부스 바닥 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/gy-03.jpg" data-title="고양 원흥 도래울4단지 · 샤워부스" data-tag="시공 전" data-desc="시공 전 — 샤워부스 하단">
+              <img src="img/gy-03.jpg" width="960" height="720" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 전 — 샤워부스 하단">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">샤워부스 하단 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/gy-04.jpg" data-title="고양 원흥 도래울4단지 · 욕실 바닥" data-tag="시공 전" data-desc="시공 전 — 욕실 바닥 코너">
+              <img src="img/gy-04.jpg" width="960" height="720" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 전 — 욕실 바닥 코너">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">바닥 코너 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/gy-05.jpg" data-title="고양 원흥 도래울4단지 · 욕실 코너" data-tag="시공 전" data-desc="시공 전 — 욕실 코너">
+              <img src="img/gy-05.jpg" width="960" height="720" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 전 — 욕실 코너">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕실 코너 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/gy-06.jpg" data-title="고양 원흥 도래울4단지 · 세면대" data-tag="시공 전" data-desc="시공 전 — 세면대·선반 코너">
+              <img src="img/gy-06.jpg" width="960" height="720" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 전 — 세면대·선반 코너">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">세면대 선반 · 시공 전</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/gy-07.jpg" data-title="고양 원흥 도래울4단지 · 샤워부스" data-tag="시공 후" data-desc="시공 후 — 샤워부스 벽면">
+              <img src="img/gy-07.jpg" width="960" height="720" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 후 — 샤워부스 벽면">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">샤워부스 벽면 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/gy-08.jpg" data-title="고양 원흥 도래울4단지 · 욕실 코너" data-tag="시공 후" data-desc="시공 후 — 욕실 코너">
+              <img src="img/gy-08.jpg" width="960" height="720" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 후 — 욕실 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕실 코너 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/gy-09.jpg" data-title="고양 원흥 도래울4단지 · 주방" data-tag="시공 후" data-desc="시공 후 — 주방 싱크대">
+              <img src="img/gy-09.jpg" width="960" height="720" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 후 — 주방 싱크대">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">주방 싱크대 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/gy-10.jpg" data-title="고양 원흥 도래울4단지 · 욕조" data-tag="시공 후" data-desc="시공 후 — 욕조">
+              <img src="img/gy-10.jpg" width="960" height="720" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 후 — 욕조">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/gy-11.jpg" data-title="고양 원흥 도래울4단지 · 세면대" data-tag="시공 후" data-desc="시공 후 — 세면대">
+              <img src="img/gy-11.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 후 — 세면대">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">세면대 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/gy-12.jpg" data-title="고양 원흥 도래울4단지 · 욕실 코너" data-tag="시공 후" data-desc="시공 후 — 욕실 코너 2">
+              <img src="img/gy-12.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="고양 원흥 도래울4단지 시공 후 — 욕실 코너 2">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕실 코너 2 · 시공 후</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="panel-yu" role="tabpanel" aria-labelledby="tab-yu" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>경기 용인시 수지 이편한세상</strong> · 욕실·주방 실리콘 재시공 (욕조·세면대·싱크대·창틀) · 2020.10</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/222129919477" target="_blank" rel="noopener" aria-label="용인 수지 e편한세상 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/yu-01.jpg" data-title="용인 수지 e편한세상 · 욕조" data-tag="시공 전" data-desc="시공 전 — 욕조 상단 실리콘">
+              <img src="img/yu-01.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 전 — 욕조 상단 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 상단 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/yu-02.jpg" data-title="용인 수지 e편한세상 · 욕조" data-tag="시공 전" data-desc="시공 전 — 욕조 코너">
+              <img src="img/yu-02.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 전 — 욕조 코너">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 코너 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/yu-03.jpg" data-title="용인 수지 e편한세상 · 욕조" data-tag="시공 전" data-desc="시공 전 — 욕조">
+              <img src="img/yu-03.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 전 — 욕조">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/yu-04.jpg" data-title="용인 수지 e편한세상 · 선반" data-tag="시공 전" data-desc="시공 전 — 욕실 선반">
+              <img src="img/yu-04.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 전 — 욕실 선반">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">선반 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/yu-05.jpg" data-title="용인 수지 e편한세상 · 싱크대" data-tag="시공 전" data-desc="시공 전 — 싱크대 수전 주변">
+              <img src="img/yu-05.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 전 — 싱크대 수전 주변">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">싱크대 수전 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/yu-06.jpg" data-title="용인 수지 e편한세상 · 창틀" data-tag="시공 전" data-desc="시공 전 — 창틀·싱크대">
+              <img src="img/yu-06.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 전 — 창틀·싱크대">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">창틀·싱크대 · 시공 전</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/yu-07.jpg" data-title="용인 수지 e편한세상 · 욕조" data-tag="시공 후" data-desc="시공 후 — 욕조 수전">
+              <img src="img/yu-07.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 후 — 욕조 수전">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 수전 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/yu-08.jpg" data-title="용인 수지 e편한세상 · 욕조" data-tag="시공 후" data-desc="시공 후 — 욕조">
+              <img src="img/yu-08.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 후 — 욕조">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/yu-09.jpg" data-title="용인 수지 e편한세상 · 욕조" data-tag="시공 후" data-desc="시공 후 — 욕조 전체">
+              <img src="img/yu-09.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 후 — 욕조 전체">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 전체 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/yu-10.jpg" data-title="용인 수지 e편한세상 · 욕실 코너" data-tag="시공 후" data-desc="시공 후 — 코너 선반">
+              <img src="img/yu-10.jpg" width="720" height="960" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 후 — 코너 선반">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">코너 선반 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/yu-11.jpg" data-title="용인 수지 e편한세상 · 창틀" data-tag="시공 후" data-desc="시공 후 — 창틀 하단">
+              <img src="img/yu-11.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 후 — 창틀 하단">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">창틀 하단 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/yu-12.jpg" data-title="용인 수지 e편한세상 · 싱크대" data-tag="시공 후" data-desc="시공 후 — 싱크대·창틀">
+              <img src="img/yu-12.jpg" width="960" height="720" loading="lazy" decoding="async" alt="용인 수지 e편한세상 시공 후 — 싱크대·창틀">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">싱크대·창틀 · 시공 후</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="panel-hg" role="tabpanel" aria-labelledby="tab-hg" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>경기 수원시 광교 호반가든하임</strong> · 화장실 실리콘 재시공 (욕조·세면대·샤워부스) · 2020.10</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/222121553099" target="_blank" rel="noopener" aria-label="수원 광교 호반가든하임 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/hg-01.jpg" data-title="수원 광교 호반가든하임 · 욕조" data-tag="시공 전" data-desc="시공 전 — 욕조 상단">
+              <img src="img/hg-01.jpg" width="960" height="720" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 전 — 욕조 상단">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 상단 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/hg-02.jpg" data-title="수원 광교 호반가든하임 · 욕조" data-tag="시공 전" data-desc="시공 전 — 욕조 코너">
+              <img src="img/hg-02.jpg" width="960" height="720" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 전 — 욕조 코너">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 코너 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/hg-03.jpg" data-title="수원 광교 호반가든하임 · 샤워부스" data-tag="시공 전" data-desc="시공 전 — 샤워부스 코너">
+              <img src="img/hg-03.jpg" width="720" height="960" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 전 — 샤워부스 코너">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">샤워부스 코너 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/hg-04.jpg" data-title="수원 광교 호반가든하임 · 샤워부스" data-tag="시공 전" data-desc="시공 전 — 샤워부스 문틀">
+              <img src="img/hg-04.jpg" width="720" height="960" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 전 — 샤워부스 문틀">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">샤워부스 문틀 · 시공 전</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/hg-05.jpg" data-title="수원 광교 호반가든하임 · 욕실" data-tag="밑작업" data-desc="밑작업 — 제거한 실리콘">
+              <img src="img/hg-05.jpg" width="960" height="720" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 밑작업 — 제거한 실리콘">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">제거한 실리콘</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/hg-06.jpg" data-title="수원 광교 호반가든하임 · 욕조" data-tag="밑작업" data-desc="밑작업 — 욕조 주변 제거">
+              <img src="img/hg-06.jpg" width="960" height="720" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 밑작업 — 욕조 주변 제거">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">욕조 주변 제거</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/hg-07.jpg" data-title="수원 광교 호반가든하임 · 샤워부스" data-tag="시공 후" data-desc="시공 후 — 샤워부스 선반">
+              <img src="img/hg-07.jpg" width="960" height="720" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 후 — 샤워부스 선반">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">샤워부스 선반 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/hg-08.jpg" data-title="수원 광교 호반가든하임 · 욕실" data-tag="시공 후" data-desc="시공 후 — 욕실 벽·바닥 마감">
+              <img src="img/hg-08.jpg" width="960" height="720" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 후 — 욕실 벽·바닥 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">벽·바닥 마감 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/hg-09.jpg" data-title="수원 광교 호반가든하임 · 욕실" data-tag="시공 후" data-desc="시공 후 — 욕실 선반 코너">
+              <img src="img/hg-09.jpg" width="960" height="720" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 후 — 욕실 선반 코너">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">선반 코너 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/hg-10.jpg" data-title="수원 광교 호반가든하임 · 세면대" data-tag="시공 후" data-desc="시공 후 — 세면대">
+              <img src="img/hg-10.jpg" width="960" height="720" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 후 — 세면대">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">세면대 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/hg-11.jpg" data-title="수원 광교 호반가든하임 · 욕조" data-tag="시공 후" data-desc="시공 후 — 욕조 전체">
+              <img src="img/hg-11.jpg" width="960" height="720" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 후 — 욕조 전체">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕조 전체 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/hg-12.jpg" data-title="수원 광교 호반가든하임 · 욕조" data-tag="시공 후" data-desc="시공 후 — 샤워기·욕조">
+              <img src="img/hg-12.jpg" width="720" height="960" loading="lazy" decoding="async" alt="수원 광교 호반가든하임 시공 후 — 샤워기·욕조">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">샤워기·욕조 · 시공 후</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -7124,6 +7811,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           </ul>
         </article>
       </div>
+      <div class="role-block">
+        <span class="mat-tag">부위별 역할</span>
+        <h3 class="role-title">줄눈과 실리콘, 부위마다 역할이 다릅니다</h3>
+        <p class="role-lead">타일과 타일 사이는 단단한 <strong>케라폭시</strong>, 물이 고이고 수축·팽창하는 코너·욕조·싱크대는 탄성 있는 <strong>항균 바이오실리콘</strong>. 두 마감을 함께 시공해야 틈새와 갈라짐이 생기지 않습니다.</p>
+        <div class="cmp-scroll">
+          <table class="cmp-table role-table">
+            <caption class="sr-only">부위별 마감 재료와 역할 비교표</caption>
+            <thead>
+              <tr>
+                <th scope="col">부위</th>
+                <th scope="col">마감 재료</th>
+                <th scope="col" class="is-pick">왜 이 재료인가요</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">타일과 타일 사이</th><td>마페이 케라폭시</td><td class="is-pick">돌처럼 단단하게 굳어 물이 스며들지 않고, 락스·솔 청소에도 견딥니다.</td></tr>
+              <tr><th scope="row">욕실 코너</th><td>항균 바이오실리콘</td><td class="is-pick">벽과 바닥이 만나는 모서리는 틈이 벌어지기 쉬워, 탄성 있는 실리콘으로 흔들림을 흡수합니다.</td></tr>
+              <tr><th scope="row">욕조 · 세면대 · 싱크대</th><td>항균 바이오실리콘</td><td class="is-pick">물이 고이고 온탕·냉탕으로 팽창·수축이 반복되는 이음매라 탄성 실리콘으로 틈을 막습니다.</td></tr>
+              <tr><th scope="row">창틀 · 샤시</th><td>항균 실리콘</td><td class="is-pick">햇빛과 바람, 개폐로 틈이 벌어지기 쉬운 곳이라 탄성 실리콘으로 빗물과 바람을 막습니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
       <p class="fine">자재별 특성에 따른 일반적인 비교이며, 제품·시공 방식·사용 환경에 따라 차이가 있을 수 있습니다.</p>
       <p class="mats-credit">시공 자재 — <strong>이탈리아 마페이(MAPEI) 정품 케라폭시</strong> · <strong>아덱스(ARDEX) 실리콘</strong></p>
     </div>
@@ -7164,6 +7874,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
             <tr><th scope="row">거실 · 주방</th><td>포세린·폴리싱 타일 십자 줄눈</td><td><span class="cost-badge">확정 단가 준비 중</span><span class="cost-sub">사진 문자 후 안내</span></td></tr>
             <tr><th scope="row">베란다 · 세탁실</th><td>십자 줄눈 + 모서리 실리콘 마감</td><td><span class="cost-badge">확정 단가 준비 중</span><span class="cost-sub">사진 문자 후 안내</span></td></tr>
             <tr><th scope="row">부분 보수</th><td>변기 테두리 · 바닥 테두리 · 욕조 하단 실리콘</td><td><span class="cost-badge">확정 단가 준비 중</span><span class="cost-sub">사진 문자 후 안내</span></td></tr>
+            <tr><th scope="row">실리콘 시공</th><td>욕조 · 세면대 · 싱크대 · 욕실 코너 · 창틀 실리콘 재시공 (기존 실리콘 제거 후 항균 바이오실리콘 마감)</td><td><span class="cost-badge">확정 단가 준비 중</span><span class="cost-sub">사진 문자 후 안내</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -7281,6 +7992,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
               <button class="chip chip--area" type="button" aria-pressed="false">거실</button>
               <button class="chip chip--area" type="button" aria-pressed="false">주방</button>
               <button class="chip chip--area" type="button" aria-pressed="false">세탁실</button>
+              <button class="chip chip--area chip--sil" type="button" aria-pressed="false">실리콘 시공(욕조·싱크대·창틀)</button>
             </div>
           </div>
           <div class="q-field">
@@ -7481,21 +8193,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     baRender();
   }
 
-  /* ── 현장 카드 탭 + 지역 필터 + 페이지네이션(10개씩) ── */
+  /* ── 현장 카드 탭 + 공종·지역 필터 + 페이지네이션(10개씩) ── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".site-grid [role='tab']"));
   var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
   var cards = tabs.map(function (t) { return t.closest(".site-card"); });
-  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".region-filter .filter-btn"));
+  var jobBtns = Array.prototype.slice.call(document.querySelectorAll(".job-tabs .filter-btn"));
   var workGrid = document.querySelector(".site-grid");
   var regionFilter = document.querySelector(".region-filter");
   var workPager = document.getElementById("workPager");
   var PER_PAGE = 10;
   var current = 0;
   var currentRegion = "all";
+  var currentJob = "all";
   var currentPage = 1;
   tabs.forEach(function (t, j) {
     if (t.getAttribute("aria-selected") === "true") current = j;
   });
+  function cardJob(c) { return c.getAttribute("data-job") || "kerapoxy"; }
   function visibleTabIndexes() {
     var out = [];
     tabs.forEach(function (t, j) { if (!cards[j].hidden) out.push(j); });
@@ -7531,10 +8246,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       tabs[ni].focus();
     });
   });
-  function matchedIndexes(region) {
+  function matchedIndexes(job, region) {
     var out = [];
     cards.forEach(function (c, j) {
-      if (c && (region === "all" || c.getAttribute("data-region") === region)) out.push(j);
+      if (!c) return;
+      if (job !== "all" && cardJob(c) !== job) return;
+      if (region !== "all" && c.getAttribute("data-region") !== region) return;
+      out.push(j);
     });
     return out;
   }
@@ -7571,8 +8289,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     }
     addBtn("다음 ›", "다음 페이지", currentPage + 1, false, currentPage >= totalPages, true);
   }
+  function updateFilterCounts() {
+    filterBtns.forEach(function (b) {
+      var reg = b.getAttribute("data-region");
+      var n = matchedIndexes(currentJob, reg).length;
+      var sp = b.querySelector("span");
+      if (sp) sp.textContent = String(n);
+      b.disabled = (reg !== "all" && n === 0);
+    });
+    jobBtns.forEach(function (b) {
+      var job = b.getAttribute("data-job");
+      var n = matchedIndexes(job, "all").length;
+      var sp = b.querySelector("span");
+      if (sp) sp.textContent = String(n);
+    });
+  }
   function applyView(scroll) {
-    var matched = matchedIndexes(currentRegion);
+    var matched = matchedIndexes(currentJob, currentRegion);
     var totalPages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
     if (currentPage > totalPages) currentPage = totalPages;
     if (currentPage < 1) currentPage = 1;
@@ -7587,7 +8320,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     if (scroll) scrollToWorkList();
   }
   function goToPage(page, scroll) {
-    var totalPages = Math.max(1, Math.ceil(matchedIndexes(currentRegion).length / PER_PAGE));
+    var totalPages = Math.max(1, Math.ceil(matchedIndexes(currentJob, currentRegion).length / PER_PAGE));
     var next = Math.max(1, Math.min(totalPages, page));
     if (next !== currentPage) {
       currentPage = next;
@@ -7596,17 +8329,36 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     if (scroll) scrollToWorkList();
   }
   function applyFilter(region) {
+    currentRegion = region;
     filterBtns.forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-region") === region ? "true" : "false");
     });
-    currentRegion = region;
+    currentPage = 1;
+    applyView(false);
+  }
+  function applyJob(job) {
+    currentJob = job;
+    jobBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-job") === job ? "true" : "false");
+    });
+    if (currentRegion !== "all" && matchedIndexes(currentJob, currentRegion).length === 0) {
+      currentRegion = "all";
+    }
+    updateFilterCounts();
+    filterBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-region") === currentRegion ? "true" : "false");
+    });
     currentPage = 1;
     applyView(false);
   }
   filterBtns.forEach(function (b) {
-    b.addEventListener("click", function () { applyFilter(b.getAttribute("data-region")); });
+    b.addEventListener("click", function () { if (!b.disabled) applyFilter(b.getAttribute("data-region")); });
+  });
+  jobBtns.forEach(function (b) {
+    b.addEventListener("click", function () { applyJob(b.getAttribute("data-job")); });
   });
   selectTab(current);
+  updateFilterCounts();
   applyView(false);
 
   /* ── 사진 라이트박스 ── */
