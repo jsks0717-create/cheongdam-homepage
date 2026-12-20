@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 5,
+    "version": 6,
     "updatedAt": "2026-12-20"
   },
   "business": {
@@ -165,12 +165,12 @@
   ],
   "quoteSms": {
     "intro": "안녕하세요, 청담컴퍼니 케라폭시 줄눈 견적 문의드립니다.",
-    "aptLabel": "아파트명",
-    "aptPlaceholder": "(적어주세요)",
+    "aptLabel": "아파트명/평형대",
+    "aptPlaceholder": "(예: xx아파트/34평)",
     "areaLabel": "시공구역",
     "areaPlaceholder": "(예: 욕실 2곳, 현관)",
     "dateLabel": "희망일",
-    "datePlaceholder": "(예: 12월 27일 오전)",
+    "datePlaceholder": "(예: 12월 27일 )",
     "closing": "타일 사진 첨부드립니다."
   }
 }
