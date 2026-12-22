@@ -319,6 +319,33 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pcard--dark .ptag { background: rgba(255,255,255,.14); color: #fff; }
 .pcard--dark p { color: rgba(255,255,255,.78); }
 
+/* ── 시공 영상 (자체 플레이어 · PC 3열 / 모바일 가로 스냅) ── */
+.video-sec { background: var(--char); color: #fff; overflow: hidden; }
+.video-sec .eyebrow { color: #38BDF8; }
+.video-sec h2 { color: #fff; }
+.video-sec .sec-lead { color: rgba(255,255,255,.76); }
+.v-grid { display: flex; gap: 12px; margin: 26px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+.v-card { position: relative; flex: 0 0 min(74vw, 300px); aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #0E141B; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 26px 44px -24px rgba(0,0,0,.8); scroll-snap-align: center; isolation: isolate; }
+@media (min-width: 760px) {
+  .v-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 880px; margin: 34px auto 0; padding: 0; overflow: visible; }
+  .v-card { flex: none; border-radius: 18px; }
+}
+.v-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1; background: linear-gradient(to top, rgba(8,12,18,.88), rgba(8,12,18,0)); pointer-events: none; }
+.v-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0E141B; cursor: pointer; }
+.v-card.is-playing .v-video { cursor: default; }
+.v-play { position: absolute; left: 50%; top: 50%; z-index: 3; display: inline-flex; align-items: center; justify-content: center; width: 68px; height: 68px; padding: 0; border: 1.5px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(16,22,30,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; cursor: pointer; transform: translate(-50%, -50%); transition: background-color .15s ease, border-color .15s ease, opacity .2s ease, transform .15s ease; }
+.v-play svg { width: 28px; height: 28px; margin-left: 3px; }
+.v-play:hover { background: var(--blue); border-color: var(--blue); transform: translate(-50%, -50%) scale(1.06); }
+.v-card.is-playing .v-play { opacity: 0; pointer-events: none; }
+.v-sound { position: absolute; top: 12px; right: 12px; z-index: 3; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(16,22,30,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.v-sound svg { width: 20px; height: 20px; }
+.v-sound:hover { background: rgba(0,119,197,.9); border-color: rgba(255,255,255,.55); }
+.v-sound .v-ico-on { display: none; }
+.v-card:not(.is-muted) .v-sound .v-ico-on { display: block; }
+.v-card:not(.is-muted) .v-sound .v-ico-off { display: none; }
+.v-badge { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; display: block; padding: 8px 12px 8px 13px; border: 1px solid rgba(255,255,255,.14); border-left: 3px solid #38BDF8; border-radius: 8px; background: rgba(14,20,27,.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 13.5px; font-weight: 700; line-height: 1.42; letter-spacing: -0.01em; word-break: keep-all; pointer-events: none; }
+@media (min-width: 760px) { .v-badge { left: 14px; right: 14px; bottom: 14px; font-size: 14.5px; } }
+
 /* ── 3단계 전·후 비교 슬라이더 (시공 전 / 백시멘트 제거 후 / 시공 후) ── */
 .ba-panel { margin-top: 26px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
 @media (min-width: 760px) { .ba-panel { padding: 20px; max-width: 840px; margin-left: auto; margin-right: auto; } }
@@ -578,6 +605,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     </a>
     <nav class="head-nav" aria-label="주요 메뉴">
       <a href="#principles">핵심 원칙</a>
+      <a href="#videos">시공 영상</a>
       <a href="#compare">전후 비교</a>
       <a href="#work">시공 사례</a>
       <a href="#materials">소재 비교</a>
@@ -647,6 +675,45 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           <p data-cd="sections.principles.cards.2.desc">그라인더로 기존 줄눈을 타일 두께 2/3 이상 깊게 파내고, 모서리·배수구 주변은 수공구로 마무리합니다. 덧방은 하지 않습니다.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- 시공 영상 -->
+  <section class="video-sec" id="videos" aria-labelledby="videos-title">
+    <div class="wrap sec">
+      <div class="sec-head sec-head--split">
+        <div>
+          <span class="eyebrow">Installation Reels</span>
+          <h2 id="videos-title">시공 영상</h2>
+        </div>
+        <p class="sec-lead">밑작업부터 마감까지, 실제 시공 현장의 과정을 짧은 영상으로 담았습니다. 가운데 재생 버튼을 누르면 바로 재생되고, 오른쪽 위 스피커 버튼으로 소리를 켜고 끌 수 있습니다.</p>
+      </div>
+      <div class="v-grid">
+        <article class="v-card is-muted" data-video="promo-kerapoxy">
+          <video class="v-video" width="1080" height="1920" muted playsinline preload="metadata" poster="video/promo-kerapoxy.jpg" tabindex="0" aria-label="마페이 케라폭시 밑작업부터 마감까지 시공 영상 — 클릭하면 재생 또는 일시정지">
+            <source src="video/promo-kerapoxy.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="v-play" aria-label="마페이 케라폭시 밑작업부터 마감까지 영상 재생"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.5-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5z"/></svg></button>
+          <button type="button" class="v-sound" aria-label="소리 켜기" aria-pressed="false"><svg class="v-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg><svg class="v-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+          <span class="v-badge">마페이 케라폭시 밑작업부터 마감까지</span>
+        </article>
+        <article class="v-card is-muted" data-video="icheon-new">
+          <video class="v-video" width="1080" height="1920" muted playsinline preload="metadata" poster="video/icheon-new.jpg" tabindex="0" aria-label="힐스테이트 이천역 신축 입주 줄눈 시공 영상 — 클릭하면 재생 또는 일시정지">
+            <source src="video/icheon-new.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="v-play" aria-label="힐스테이트 이천역 신축 입주 줄눈 영상 재생"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.5-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5z"/></svg></button>
+          <button type="button" class="v-sound" aria-label="소리 켜기" aria-pressed="false"><svg class="v-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg><svg class="v-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+          <span class="v-badge">힐스테이트 이천역 신축 입주 줄눈</span>
+        </article>
+        <article class="v-card is-muted" data-video="silicone-rework">
+          <video class="v-video" width="1080" height="1920" muted playsinline preload="metadata" poster="video/silicone-rework.jpg" tabindex="0" aria-label="욕실 변색·곰팡이 실리콘 재시공 영상 — 클릭하면 재생 또는 일시정지">
+            <source src="video/silicone-rework.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="v-play" aria-label="욕실 변색·곰팡이 실리콘 재시공 영상 재생"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.5-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5z"/></svg></button>
+          <button type="button" class="v-sound" aria-label="소리 켜기" aria-pressed="false"><svg class="v-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg><svg class="v-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+          <span class="v-badge">욕실 변색·곰팡이 실리콘 재시공</span>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -8273,6 +8340,74 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     if (window.ResizeObserver) { new window.ResizeObserver(baRender).observe(ba); }
     window.addEventListener("resize", baRender);
     baRender();
+  }
+
+  /* ── 시공 영상: 자체 플레이어 (재생/일시정지 · 소리 토글 · 한 번에 하나만 재생) ── */
+  var vCards = Array.prototype.slice.call(document.querySelectorAll(".v-card"));
+  if (vCards.length) {
+    var vSetMuted = function (card, muted) {
+      var video = card.querySelector("video");
+      var btn = card.querySelector(".v-sound");
+      if (!video || !btn) return;
+      video.muted = muted;
+      video.defaultMuted = muted;
+      card.classList.toggle("is-muted", muted);
+      btn.setAttribute("aria-pressed", muted ? "false" : "true");
+      btn.setAttribute("aria-label", muted ? "소리 켜기" : "소리 끄기");
+    };
+    var vSync = function (card) {
+      var video = card.querySelector("video");
+      if (!video) return;
+      var playing = !video.paused && !video.ended;
+      card.classList.toggle("is-playing", playing);
+      var playBtn = card.querySelector(".v-play");
+      if (playBtn) playBtn.setAttribute("aria-label", playing ? "일시정지" : "재생");
+    };
+    var vPause = function (card) {
+      var video = card.querySelector("video");
+      if (video && !video.paused) video.pause();
+    };
+    var vStart = function (card, video) {
+      vCards.forEach(function (other) { if (other !== card) vPause(other); });
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { vSync(card); });
+    };
+    vCards.forEach(function (card) {
+      var video = card.querySelector("video");
+      var playBtn = card.querySelector(".v-play");
+      var soundBtn = card.querySelector(".v-sound");
+      if (!video) return;
+      vSetMuted(card, true);
+      if (playBtn) {
+        playBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (video.paused || video.ended) vStart(card, video);
+          else video.pause();
+        });
+      }
+      video.addEventListener("click", function () {
+        if (video.paused || video.ended) vStart(card, video);
+        else video.pause();
+      });
+      video.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        video.click();
+      });
+      if (soundBtn) {
+        soundBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          vSetMuted(card, !video.muted);
+        });
+      }
+      video.addEventListener("play", function () {
+        vCards.forEach(function (other) { if (other !== card) vPause(other); });
+        vSync(card);
+      });
+      video.addEventListener("pause", function () { vSync(card); });
+      video.addEventListener("ended", function () { vSync(card); });
+      vSync(card);
+    });
   }
 
   /* ── 현장 카드 탭 + 공종·지역 필터 + 페이지네이션(10개씩) ── */
