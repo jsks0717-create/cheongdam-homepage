@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": 7,
-    "updatedAt": "2026-12-21"
+    "version": 8,
+    "updatedAt": "2026-12-24"
   },
   "business": {
     "companyName": "청담컴퍼니",
@@ -14,7 +14,7 @@
     "asWarrantyPlaceholder": "[A/S 보증 기준 확인 후 입력]",
     "serviceArea": "서울 · 경기 · 충청 (그 외 지역 별도 문의)",
     "kakaoLink": "",
-    "naverTalkLink": "",
+    "naverTalkLink": "https://talk.naver.com/WVSVJC0",
     "naverBlogUrl": "https://m.blog.naver.com/sunnywp"
   },
   "hero": {
@@ -24,7 +24,7 @@
     "lead": "겉면만 얕게 덮지 않습니다. 하루 한 집, 대표 직접 시공, 타일 두께 2/3 이상 정밀 밑작업을 원칙으로 시간이 지나도 단정하고 깨끗한 공간을 완성합니다.",
     "btnSms": "문자 견적",
     "btnCall": "전화 상담",
-    "btnKakao": "카카오톡·톡톡 상담",
+    "btnKakao": "네이버 톡톡 상담",
     "facts": [
       {
         "label": "시공 원칙",
