@@ -324,11 +324,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .video-sec .eyebrow { color: #38BDF8; }
 .video-sec h2 { color: #fff; }
 .video-sec .sec-lead { color: rgba(255,255,255,.76); }
-.v-grid { display: flex; gap: 12px; margin: 26px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+.v-carousel { position: relative; }
+.v-grid { display: flex; flex-wrap: nowrap; gap: 12px; margin: 26px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+.v-grid::-webkit-scrollbar { display: none; }
+.v-grid.is-dragging { cursor: grabbing; scroll-snap-type: none; -webkit-user-select: none; user-select: none; }
+.v-grid.is-dragging .v-video { cursor: grabbing; }
 .v-card { position: relative; flex: 0 0 min(74vw, 300px); aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #0E141B; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 26px 44px -24px rgba(0,0,0,.8); scroll-snap-align: center; isolation: isolate; }
+.v-nav { position: absolute; top: 50%; z-index: 5; display: none; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(14,20,27,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; cursor: pointer; transform: translateY(-50%); transition: background-color .18s ease, border-color .18s ease, opacity .18s ease; }
+.v-nav svg { width: 22px; height: 22px; }
+.v-nav:hover { background: rgba(0,119,197,.92); border-color: rgba(255,255,255,.55); }
+.v-nav:focus-visible { outline: 2px solid #38BDF8; outline-offset: 2px; }
+.v-nav:disabled { opacity: .26; cursor: default; pointer-events: none; }
 @media (min-width: 760px) {
-  .v-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 880px; margin: 34px auto 0; padding: 0; overflow: visible; }
-  .v-card { flex: 0 0 calc((100% - 36px) / 3); border-radius: 18px; }
+  .v-carousel { max-width: 960px; margin: 34px auto 0; }
+  .v-grid { gap: 18px; margin: 0; padding: 0 0 4px; cursor: grab; scroll-snap-type: x mandatory; }
+  .v-card { flex: 0 0 calc((100% - 94px) / 3); border-radius: 18px; scroll-snap-align: start; }
+  .v-nav { display: inline-flex; }
+  .v-nav--prev { left: -23px; }
+  .v-nav--next { right: -23px; }
 }
 .v-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1; background: linear-gradient(to top, rgba(8,12,18,.88), rgba(8,12,18,0)); pointer-events: none; }
 .v-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0E141B; cursor: pointer; }
@@ -688,7 +701,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
         </div>
         <p class="sec-lead">밑작업부터 마감까지, 실제 시공 현장의 과정을 짧은 영상으로 담았습니다. 가운데 재생 버튼을 누르면 바로 재생되고, 오른쪽 위 스피커 버튼으로 소리를 켜고 끌 수 있습니다.</p>
       </div>
-      <div class="v-grid">
+      <div class="v-carousel">
+        <button type="button" class="v-nav v-nav--prev" aria-label="이전 시공 영상" aria-controls="vGrid" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="v-grid" id="vGrid">
         <article class="v-card is-muted" data-video="promo-kerapoxy">
           <video class="v-video" width="1080" height="1920" muted playsinline preload="metadata" poster="video/promo-kerapoxy.jpg" tabindex="0" aria-label="마페이 케라폭시 밑작업부터 마감까지 시공 영상 — 클릭하면 재생 또는 일시정지">
             <source src="video/promo-kerapoxy.mp4" type="video/mp4">
@@ -729,6 +744,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           <button type="button" class="v-sound" aria-label="소리 켜기" aria-pressed="false"><svg class="v-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg><svg class="v-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
           <span class="v-badge">아덱스 SN PLUS 바이오 실리콘 재시공</span>
         </article>
+        </div>
+        <button type="button" class="v-nav v-nav--next" aria-label="다음 시공 영상" aria-controls="vGrid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
   </section>
@@ -8582,6 +8599,73 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       video.addEventListener("ended", function () { vSync(card); });
       vSync(card);
     });
+  }
+
+  /* ── 시공 영상 가로 슬라이드: PC 좌우 화살표 · 마우스 드래그 · 끝단 비활성화 ── */
+  var vCarousel = document.querySelector(".v-carousel");
+  var vGrid = document.getElementById("vGrid");
+  if (vCarousel && vGrid) {
+    var vPrev = vCarousel.querySelector(".v-nav--prev");
+    var vNext = vCarousel.querySelector(".v-nav--next");
+    var vStep = function () {
+      var card = vGrid.querySelector(".v-card");
+      if (!card) return 0;
+      var cs = window.getComputedStyle(vGrid);
+      var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    };
+    var vNavState = function () {
+      var max = vGrid.scrollWidth - vGrid.clientWidth;
+      if (vPrev) vPrev.disabled = vGrid.scrollLeft <= 2;
+      if (vNext) vNext.disabled = vGrid.scrollLeft >= max - 2;
+    };
+    if (vPrev) vPrev.addEventListener("click", function () { vGrid.scrollBy({ left: -vStep(), behavior: "smooth" }); });
+    if (vNext) vNext.addEventListener("click", function () { vGrid.scrollBy({ left: vStep(), behavior: "smooth" }); });
+    var vRaf = 0;
+    vGrid.addEventListener("scroll", function () {
+      if (vRaf) return;
+      vRaf = window.requestAnimationFrame(function () { vRaf = 0; vNavState(); });
+    }, { passive: true });
+    window.addEventListener("resize", vNavState);
+
+    /* 마우스 드래그로도 밀어 넘기기 (터치 스와이프는 네이티브 스크롤 유지) */
+    var vDrag = null;
+    var vSuppressClick = false;
+    vGrid.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      if (e.target.closest && e.target.closest("button")) return;
+      vDrag = { x: e.clientX, left: vGrid.scrollLeft, moved: false, id: e.pointerId };
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!vDrag || e.pointerId !== vDrag.id) return;
+      var dx = e.clientX - vDrag.x;
+      if (!vDrag.moved && Math.abs(dx) > 6) {
+        vDrag.moved = true;
+        vGrid.classList.add("is-dragging");
+        try { vGrid.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (vDrag.moved) { e.preventDefault(); vGrid.scrollLeft = vDrag.left - dx; }
+    });
+    var vDragEnd = function (e) {
+      if (!vDrag || e.pointerId !== vDrag.id) return;
+      if (vDrag.moved) {
+        vSuppressClick = true;
+        vGrid.classList.remove("is-dragging");
+        window.setTimeout(function () { vSuppressClick = false; }, 0);
+        vNavState();
+      }
+      vDrag = null;
+    };
+    window.addEventListener("pointerup", vDragEnd);
+    window.addEventListener("pointercancel", vDragEnd);
+    vGrid.addEventListener("click", function (e) {
+      if (!vSuppressClick) return;
+      e.stopPropagation();
+      e.preventDefault();
+      vSuppressClick = false;
+    }, true);
+
+    vNavState();
   }
 
   /* ── 현장 카드 탭 + 공종·지역 필터 + 페이지네이션(10개씩) ── */
