@@ -327,8 +327,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .v-grid { display: flex; gap: 12px; margin: 26px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
 .v-card { position: relative; flex: 0 0 min(74vw, 300px); aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #0E141B; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 26px 44px -24px rgba(0,0,0,.8); scroll-snap-align: center; isolation: isolate; }
 @media (min-width: 760px) {
-  .v-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 880px; margin: 34px auto 0; padding: 0; overflow: visible; }
-  .v-card { flex: none; border-radius: 18px; }
+  .v-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 880px; margin: 34px auto 0; padding: 0; overflow: visible; }
+  .v-card { flex: 0 0 calc((100% - 36px) / 3); border-radius: 18px; }
 }
 .v-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1; background: linear-gradient(to top, rgba(8,12,18,.88), rgba(8,12,18,0)); pointer-events: none; }
 .v-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0E141B; cursor: pointer; }
@@ -713,6 +713,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           <button type="button" class="v-sound" aria-label="소리 켜기" aria-pressed="false"><svg class="v-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg><svg class="v-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
           <span class="v-badge">욕실 변색·곰팡이 실리콘 재시공</span>
         </article>
+        <article class="v-card is-muted" data-video="dunsan-rework">
+          <video class="v-video" width="1080" height="1920" muted playsinline preload="metadata" poster="video/dunsan-rework.jpg" tabindex="0" aria-label="대전 e편한세상 둔산 2단지 구축 재시공 시공 영상 — 클릭하면 재생 또는 일시정지">
+            <source src="video/dunsan-rework.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="v-play" aria-label="대전 e편한세상 둔산 2단지 구축 재시공 영상 재생"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.5-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5z"/></svg></button>
+          <button type="button" class="v-sound" aria-label="소리 켜기" aria-pressed="false"><svg class="v-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg><svg class="v-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+          <span class="v-badge">대전 e편한세상 둔산 2단지 구축 재시공</span>
+        </article>
+        <article class="v-card is-muted" data-video="ardex-silicone">
+          <video class="v-video" width="1080" height="1920" muted playsinline preload="metadata" poster="video/ardex-silicone.jpg" tabindex="0" aria-label="아덱스 SN PLUS 바이오 실리콘 재시공 시공 영상 — 클릭하면 재생 또는 일시정지">
+            <source src="video/ardex-silicone.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="v-play" aria-label="아덱스 SN PLUS 바이오 실리콘 재시공 영상 재생"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.5-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5z"/></svg></button>
+          <button type="button" class="v-sound" aria-label="소리 켜기" aria-pressed="false"><svg class="v-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg><svg class="v-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+          <span class="v-badge">아덱스 SN PLUS 바이오 실리콘 재시공</span>
+        </article>
       </div>
     </div>
   </section>
@@ -767,21 +783,43 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       </div>
 
       <div class="job-tabs" role="group" aria-label="공종별 시공 사례 필터">
-        <button class="filter-btn job-btn" type="button" data-job="all" aria-pressed="true">전체 <span>91</span></button>
-        <button class="filter-btn job-btn" type="button" data-job="kerapoxy" aria-pressed="false">케라폭시 줄눈 <span>81</span></button>
+        <button class="filter-btn job-btn" type="button" data-job="all" aria-pressed="true">전체 <span>93</span></button>
+        <button class="filter-btn job-btn" type="button" data-job="kerapoxy" aria-pressed="false">케라폭시 줄눈 <span>83</span></button>
         <button class="filter-btn job-btn" type="button" data-job="silicon" aria-pressed="false">실리콘 시공 <span>10</span></button>
       </div>
 
       <div class="region-filter" role="group" aria-label="지역별 시공 사례 필터">
-        <button class="filter-btn" type="button" data-region="all" aria-pressed="true">전체 <span>91</span></button>
+        <button class="filter-btn" type="button" data-region="all" aria-pressed="true">전체 <span>93</span></button>
         <button class="filter-btn" type="button" data-region="seoul" aria-pressed="false">서울 <span>24</span></button>
-        <button class="filter-btn" type="button" data-region="gg" aria-pressed="false">경기·인천 <span>41</span></button>
-        <button class="filter-btn" type="button" data-region="chung" aria-pressed="false">충청 <span>20</span></button>
+        <button class="filter-btn" type="button" data-region="gg" aria-pressed="false">경기·인천 <span>42</span></button>
+        <button class="filter-btn" type="button" data-region="chung" aria-pressed="false">충청 <span>21</span></button>
         <button class="filter-btn" type="button" data-region="gw" aria-pressed="false">강원 <span>4</span></button>
       </div>
       <p class="filter-note">공종(케라폭시 줄눈 · 실리콘 시공)을 고른 뒤 지역으로 좁혀 보실 수 있습니다. 지역 구분은 시공 현장 기준이며, 인천 검단 현장은 ‘경기·인천’ 권역에 함께 묶었습니다. 지역이 표기되지 않은 실리콘 현장 2곳은 ‘전체’에서만 보입니다. 각 카드의 ‘블로그 자세히 보기’는 해당 현장의 블로그 후기 글로 바로 연결됩니다.</p>
 
       <div class="site-grid" role="tablist" aria-label="시공 현장 선택">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-dn" aria-controls="panel-dn" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/dn-11.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 후 — 케라폭시로 마감한 욕실 바닥 전체"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">대전 e편한세상 둔산 2단지</span>
+              <span class="tab-sub">대전 탄방 · 구축 재시공</span>
+              <span class="site-count">충청</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224528475825" target="_blank" rel="noopener" aria-label="대전 e편한세상 둔산 2단지 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
+        <article class="site-card" data-job="kerapoxy" data-region="gg" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-ic" aria-controls="panel-ic" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/ic-09.jpg" width="936" height="702" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 후 — 변기와 배수구 주변을 케라폭시로 마감한 욕실 바닥"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">힐스테이트 이천역</span>
+              <span class="tab-sub">경기 이천 · 신축 입주</span>
+              <span class="site-count">경기·인천</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224525590017" target="_blank" rel="noopener" aria-label="힐스테이트 이천역 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
         <article class="site-card" data-job="kerapoxy" data-region="seoul" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-sl" aria-controls="panel-sl" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/sl-08.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="신림 건영아파트 시공 후 욕조 위 욕실 벽면 전체 — 110번 케라폭시로 마감한 줄눈"></span>
@@ -1788,6 +1826,142 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <nav class="pager" id="workPager" aria-label="시공 사례 페이지 이동"></nav>
 
       <div class="stage">
+        <div class="panel" id="panel-dn" role="tabpanel" aria-labelledby="tab-dn" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>대전 e편한세상 둔산 2단지</strong> · 대전 서구 탄방동 구축 아파트 욕실·샤워부스 케라폭시 재시공 + 코너 아덱스 바이오 실리콘 마감 · 2026.12</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/224528475825" target="_blank" rel="noopener" aria-label="대전 e편한세상 둔산 2단지 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/dn-01.jpg" data-title="대전 e편한세상 둔산 2단지 · 욕실 바닥" data-tag="시공 전" data-desc="구축 아파트 기존 백시멘트 줄눈 — 변기 주변과 바닥에 물때가 낀 상태">
+              <img src="img/dn-01.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 전 — 변기 주변과 욕실 바닥의 기존 백시멘트 줄눈">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕실 바닥 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/dn-02.jpg" data-title="대전 e편한세상 둔산 2단지 · 욕실 바닥" data-tag="시공 전" data-desc="오염된 바닥 줄눈 — 물때와 변색이 심한 기존 줄눈">
+              <img src="img/dn-02.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 전 — 물때와 변색이 심한 바닥 줄눈">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">바닥 줄눈 오염</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/dn-03.jpg" data-title="대전 e편한세상 둔산 2단지 · 욕실 바닥" data-tag="시공 전" data-desc="셀프줄눈으로 덧발라 갈라지고 들뜬 십자 줄눈 접사">
+              <img src="img/dn-03.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 전 — 셀프줄눈으로 덧발라 갈라진 십자 줄눈 접사">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">셀프줄눈 덧발림</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/dn-04.jpg" data-title="대전 e편한세상 둔산 2단지 · 벽면 코너" data-tag="시공 전" data-desc="벽면 코너 줄눈 오염 — 습기로 변색된 기존 줄눈">
+              <img src="img/dn-04.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 전 — 습기로 변색된 벽면 코너 줄눈">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">벽면 코너 오염</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/dn-05.jpg" data-title="대전 e편한세상 둔산 2단지 · 샤워부스 코너" data-tag="시공 전" data-desc="샤워부스 코너 기존 하얀 실리콘 — 변색과 곰팡이">
+              <img src="img/dn-05.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 전 — 샤워부스 코너의 변색된 하얀 기존 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">기존 실리콘</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/dn-06.jpg" data-title="대전 e편한세상 둔산 2단지 · 샤워부스 코너" data-tag="밑작업" data-desc="기존 실리콘을 덧방 없이 걷어낸 코너 — 제거 후 상태">
+              <img src="img/dn-06.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 밑작업 — 기존 실리콘을 걷어낸 샤워부스 코너">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">실리콘 제거 후</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/dn-07.jpg" data-title="대전 e편한세상 둔산 2단지 · 욕실 코너" data-tag="밑작업" data-desc="코너 실리콘 제거 자리와 수공구 — 틈새까지 점검하는 밑작업">
+              <img src="img/dn-07.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 밑작업 — 코너 실리콘 제거 자리와 수공구">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">코너 밑작업</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/dn-08.jpg" data-title="대전 e편한세상 둔산 2단지 · 아덱스 실리콘" data-tag="밑작업" data-desc="타일 톤에 맞춘 아덱스 SN PLUS 바이오 실리콘 카트리지">
+              <img src="img/dn-08.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 — 아덱스 SN PLUS 바이오 실리콘 카트리지">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">아덱스 바이오 실리콘</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/dn-09.jpg" data-title="대전 e편한세상 둔산 2단지 · 욕실 바닥" data-tag="시공 후" data-desc="짙은 회색 케라폭시로 마감한 바닥 십자 줄눈 접사">
+              <img src="img/dn-09.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 후 — 짙은 회색 케라폭시로 마감한 바닥 십자 줄눈 접사">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">바닥 십자 줄눈</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/dn-10.jpg" data-title="대전 e편한세상 둔산 2단지 · 욕실 바닥" data-tag="시공 후" data-desc="균일하게 채운 케라폭시 바닥 줄눈 접사">
+              <img src="img/dn-10.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 후 — 균일하게 채운 바닥 줄눈 접사">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">바닥 줄눈 접사</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/dn-11.jpg" data-title="대전 e편한세상 둔산 2단지 · 욕실 바닥" data-tag="시공 후" data-desc="욕실 바닥 전체 — 배수구와 벽면까지 케라폭시로 마감">
+              <img src="img/dn-11.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 후 — 케라폭시로 마감한 욕실 바닥 전체">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕실 바닥 전체</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/dn-12.jpg" data-title="대전 e편한세상 둔산 2단지 · 욕실 벽면" data-tag="시공 후" data-desc="벽면 밝은 회색 케라폭시 줄눈 — 타일 톤에 맞춘 마감">
+              <img src="img/dn-12.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 후 — 타일 톤에 맞춘 밝은 회색 벽면 줄눈">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">벽면 줄눈</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/dn-13.jpg" data-title="대전 e편한세상 둔산 2단지 · 샤워부스 벽면" data-tag="시공 후" data-desc="샤워부스벽면 컬러를 나눠 부스 톤에 맞춰 시공한 케라폭시 줄눈">
+              <img src="img/dn-13.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 후 — 샤워부스 벽면 케라폭시 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">샤워부스 벽면</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/dn-14.jpg" data-title="대전 e편한세상 둔산 2단지 · 벽-바닥 코너" data-tag="시공 후" data-desc="벽과 바닥이 만나는 코너 — 타일 톤에 맞춘 아덱스 바이오 실리콘 마감 (대표사진)">
+              <img src="img/dn-14.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 후 — 벽과 바닥 코너를 아덱스 바이오 실리콘으로 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">코너 아덱스 마감</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/dn-15.jpg" data-title="대전 e편한세상 둔산 2단지 · 샤워부스 코너" data-tag="시공 후" data-desc="샤워부스 코너 아덱스 바이오 실리콘 마감">
+              <img src="img/dn-15.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 후 — 샤워부스 코너 아덱스 바이오 실리콘 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">코너 실리콘 마감</span>
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="panel-ic" role="tabpanel" aria-labelledby="tab-ic" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>힐스테이트 이천역</strong> · 경기 이천시 증일동 신축 입주 욕실·샤워부스·주방 케라폭시 줄눈 + 아덱스 실리콘 코너 마감 · 2026.12.21</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/224525590017" target="_blank" rel="noopener" aria-label="힐스테이트 이천역 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/ic-01.jpg" data-title="힐스테이트 이천역 · 욕실 전체" data-tag="시공 전" data-desc="신축 입주 전 욕실 전체 — 시공 전 기존 백시멘트 줄눈">
+              <img src="img/ic-01.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 전 — 신축 입주 전 욕실 전체와 기존 백시멘트 줄눈">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕실 전체 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/ic-02.jpg" data-title="힐스테이트 이천역 · 욕실 바닥" data-tag="시공 전" data-desc="변기와 배수구 주변 기존 백시멘트 줄눈">
+              <img src="img/ic-02.jpg" width="936" height="702" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 전 — 변기와 배수구 주변 기존 백시멘트 줄눈">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">바닥·배수구 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/ic-03.jpg" data-title="힐스테이트 이천역 · 욕실 바닥" data-tag="시공 전" data-desc="기존 백시멘트 줄눈 접사">
+              <img src="img/ic-03.jpg" width="936" height="702" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 전 — 기존 백시멘트 줄눈 접사">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">줄눈 접사 · 시공 전</span>
+            </button>
+            <button class="shot shot--before" type="button" data-src="img/ic-04.jpg" data-title="힐스테이트 이천역 · 주방 코너" data-tag="시공 전" data-desc="주방 상부장 코너에 시공돼 있던 기존 실리콘">
+              <img src="img/ic-04.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 전 — 주방 상부장 코너의 기존 실리콘">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">주방 코너 · 시공 전</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/ic-05.jpg" data-title="힐스테이트 이천역 · 욕실 바닥" data-tag="밑작업" data-desc="그라인더로 파낸 백시멘트 조각 — 깊게 파낸 밑작업의 흔적">
+              <img src="img/ic-05.jpg" width="936" height="702" loading="lazy" decoding="async" alt="힐스테이트 이천역 밑작업 — 바닥에 모인 파낸 백시멘트 조각">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">파낸 백시멘트</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/ic-06.jpg" data-title="힐스테이트 이천역 · 욕실 바닥" data-tag="밑작업" data-desc="그라인더로 기존 백시멘트를 타일 두께 2/3 이상 파내는 작업">
+              <img src="img/ic-06.jpg" width="936" height="702" loading="lazy" decoding="async" alt="힐스테이트 이천역 밑작업 — 그라인더로 기존 백시멘트를 파내는 작업">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">그라인더 커팅</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/ic-07.jpg" data-title="힐스테이트 이천역 · 욕실 바닥" data-tag="밑작업" data-desc="파낸 줄눈 홈 접사 — 타일 두께 2/3 이상 깊게 파낸 상태">
+              <img src="img/ic-07.jpg" width="936" height="702" loading="lazy" decoding="async" alt="힐스테이트 이천역 밑작업 — 깊게 파낸 줄눈 홈 접사">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">파낸 홈 깊이</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/ic-08.jpg" data-title="힐스테이트 이천역 · 욕실 바닥" data-tag="밑작업" data-desc="진공청소기로 파낸 홈과 분진까지 싹 빨아내는 작업">
+              <img src="img/ic-08.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="힐스테이트 이천역 밑작업 — 진공청소기로 분진을 제거하는 모습">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">분진 청소</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/ic-09.jpg" data-title="힐스테이트 이천역 · 욕실 바닥" data-tag="시공 후" data-desc="변기와 배수구 주변까지 케라폭시로 마감한 바닥">
+              <img src="img/ic-09.jpg" width="936" height="702" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 후 — 변기와 배수구 주변을 케라폭시로 마감한 바닥">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕실 바닥 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/ic-10.jpg" data-title="힐스테이트 이천역 · 욕실 전체" data-tag="시공 후" data-desc="욕실 전체 — 욕조·세면대 주변과 바닥을 케라폭시로 마감">
+              <img src="img/ic-10.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 후 — 욕조와 세면대가 있는 욕실 전체">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕실 전체</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/ic-11.jpg" data-title="힐스테이트 이천역 · 샤워부스" data-tag="시공 후" data-desc="샤워부스 전체 — 벽면과 바닥을 케라폭시로 마감">
+              <img src="img/ic-11.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 후 — 샤워부스 벽면과 바닥 케라폭시 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">샤워부스</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/ic-12.jpg" data-title="힐스테이트 이천역 · 욕실 바닥" data-tag="시공 후" data-desc="바닥 십자 줄눈 접사 — 케라폭시 마감">
+              <img src="img/ic-12.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 후 — 바닥 십자 줄눈 케라폭시 접사">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">십자 줄눈 접사</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/ic-13.jpg" data-title="힐스테이트 이천역 · 샤워부스 코너" data-tag="시공 후" data-desc="샤워부스 벽면 코너 — 타일 톤에 맞춘 아덱스 실리콘 마감">
+              <img src="img/ic-13.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 후 — 샤워부스 벽면 코너 아덱스 실리콘 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">샤워부스 코너</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/ic-14.jpg" data-title="힐스테이트 이천역 · 주방 상부장 코너" data-tag="시공 후" data-desc="주방 상부장 코너 — 타일과 줄눈 톤에 맞춘 아덱스 실리콘">
+              <img src="img/ic-14.jpg" width="936" height="702" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 후 — 주방 상부장 코너 아덱스 실리콘 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">주방 상부장 코너</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/ic-15.jpg" data-title="힐스테이트 이천역 · 주방 코너" data-tag="시공 후" data-desc="주방 코너 수납장 — 타일 톤에 맞춘 실리콘 마감">
+              <img src="img/ic-15.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="힐스테이트 이천역 시공 후 — 주방 코너 수납장 실리콘 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">주방 코너</span>
+            </button>
+          </div>
+        </div>
         <div class="panel" id="panel-sl" role="tabpanel" aria-labelledby="tab-sl" hidden>
           <div class="panel-head">
             <p class="site-meta"><strong>서울 관악 신림 건영아파트</strong> · 인테리어 후 입주 전 욕실·주방·현관 (욕실 벽 110번·바닥 113번) · 2026.12</p>
