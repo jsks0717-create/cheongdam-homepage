@@ -757,6 +757,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           <button type="button" class="v-sound" aria-label="소리 켜기" aria-pressed="false"><svg class="v-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg><svg class="v-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
           <span class="v-badge">아덱스 SN PLUS 바이오 실리콘 재시공</span>
         </article>
+        <article class="v-card is-muted" data-video="cheongju-bokdae">
+          <video class="v-video" width="1080" height="1920" muted playsinline preload="metadata" poster="video/cheongju-bokdae.jpg" tabindex="0" aria-label="청주 복대자이 더 스카이 케라폭시 시공 영상 — 클릭하면 재생 또는 일시정지">
+            <source src="video/cheongju-bokdae.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="v-play" aria-label="청주 복대자이 더 스카이 케라폭시 영상 재생"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.5-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5z"/></svg></button>
+          <button type="button" class="v-sound" aria-label="소리 켜기" aria-pressed="false"><svg class="v-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg><svg class="v-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+          <span class="v-badge">청주 복대자이 더 스카이 4일 시공</span>
+        </article>
         </div>
         <button type="button" class="v-nav v-nav--next" aria-label="다음 시공 영상" aria-controls="vGrid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
@@ -813,21 +821,32 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       </div>
 
       <div class="job-tabs" role="group" aria-label="공종별 시공 사례 필터">
-        <button class="filter-btn job-btn" type="button" data-job="all" aria-pressed="true">전체 <span>93</span></button>
-        <button class="filter-btn job-btn" type="button" data-job="kerapoxy" aria-pressed="false">케라폭시 줄눈 <span>83</span></button>
+        <button class="filter-btn job-btn" type="button" data-job="all" aria-pressed="true">전체 <span>94</span></button>
+        <button class="filter-btn job-btn" type="button" data-job="kerapoxy" aria-pressed="false">케라폭시 줄눈 <span>84</span></button>
         <button class="filter-btn job-btn" type="button" data-job="silicon" aria-pressed="false">실리콘 시공 <span>10</span></button>
       </div>
 
       <div class="region-filter" role="group" aria-label="지역별 시공 사례 필터">
-        <button class="filter-btn" type="button" data-region="all" aria-pressed="true">전체 <span>93</span></button>
+        <button class="filter-btn" type="button" data-region="all" aria-pressed="true">전체 <span>94</span></button>
         <button class="filter-btn" type="button" data-region="seoul" aria-pressed="false">서울 <span>24</span></button>
         <button class="filter-btn" type="button" data-region="gg" aria-pressed="false">경기·인천 <span>42</span></button>
-        <button class="filter-btn" type="button" data-region="chung" aria-pressed="false">충청 <span>21</span></button>
+        <button class="filter-btn" type="button" data-region="chung" aria-pressed="false">충청 <span>22</span></button>
         <button class="filter-btn" type="button" data-region="gw" aria-pressed="false">강원 <span>4</span></button>
       </div>
       <p class="filter-note">공종(케라폭시 줄눈 · 실리콘 시공)을 고른 뒤 지역으로 좁혀 보실 수 있습니다. 지역 구분은 시공 현장 기준이며, 인천 검단 현장은 ‘경기·인천’ 권역에 함께 묶었습니다. 지역이 표기되지 않은 실리콘 현장 2곳은 ‘전체’에서만 보입니다. 각 카드의 ‘블로그 자세히 보기’는 해당 현장의 블로그 후기 글로 바로 연결됩니다.</p>
 
       <div class="site-grid" role="tablist" aria-label="시공 현장 선택">
+        <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
+          <button class="site-btn" type="button" role="tab" id="tab-bc" aria-controls="panel-bc" aria-selected="false" tabindex="-1">
+            <span class="site-thumb" role="presentation"><img src="img/bc-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 거실·주방·복도 케라폭시 줄눈 마감"></span>
+            <span class="site-text" role="presentation">
+              <span class="tab-name">청주 복대자이 더 스카이</span>
+              <span class="tab-sub">충북 청주 · 신축 입주</span>
+              <span class="site-count">충청</span>
+            </span>
+          </button>
+          <a class="site-blog" href="https://m.blog.naver.com/sunnywp/224529857430" target="_blank" rel="noopener" aria-label="청주 복대자이 더 스카이 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+        </article>
         <article class="site-card" data-job="kerapoxy" data-region="chung" role="presentation">
           <button class="site-btn" type="button" role="tab" id="tab-dn" aria-controls="panel-dn" aria-selected="false" tabindex="-1">
             <span class="site-thumb" role="presentation"><img src="img/dn-11.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="대전 e편한세상 둔산 2단지 시공 후 — 케라폭시로 마감한 욕실 바닥 전체"></span>
@@ -1856,6 +1875,94 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       <nav class="pager" id="workPager" aria-label="시공 사례 페이지 이동"></nav>
 
       <div class="stage">
+        <div class="panel" id="panel-bc" role="tabpanel" aria-labelledby="tab-bc" hidden>
+          <div class="panel-head">
+            <p class="site-meta"><strong>청주 복대자이 더 스카이</strong> · 충북 청주시 흥덕구 복대동 신축 아파트 거실·주방·복도·욕실 2곳·샤워부스 벽 3면·현관 케라폭시 줄눈 시공 (4일) · 2026.12</p>
+            <a class="panel-blog" href="https://m.blog.naver.com/sunnywp/224529857430" target="_blank" rel="noopener" aria-label="청주 복대자이 더 스카이 블로그 자세히 보기">블로그 자세히 보기 ↗</a>
+          </div>
+          <div class="gallery">
+            <button class="shot shot--before" type="button" data-src="img/bc-01.jpg" data-title="청주 복대자이 더 스카이 · 욕조 벽" data-tag="시공 전" data-desc="시공 전 욕조·샤워부스 벽 — 악세서리 탈거와 보양까지 마친 상태">
+              <img src="img/bc-01.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 전 — 탈거·보양을 마친 욕조와 샤워부스 벽">
+              <span class="shot-tag">시공 전</span><span class="shot-cap">욕조 벽 · 시공 전</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/bc-02.jpg" data-title="청주 복대자이 더 스카이 · 욕조 벽" data-tag="밑작업" data-desc="욕조 벽 정리 — 기존 줄눈과 이물을 정리한 밑작업 상태">
+              <img src="img/bc-02.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 밑작업 — 욕조 벽 정리">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">욕조 벽 정리</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/bc-03.jpg" data-title="청주 복대자이 더 스카이 · 그라인더 커팅" data-tag="밑작업" data-desc="그라인더로 기존 백시멘트 줄눈을 타일 두께 2/3 이상 깊게 파내는 작업">
+              <img src="img/bc-03.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 밑작업 — 그라인더로 기존 백시멘트 줄눈을 파내는 작업">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">그라인더 커팅</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/bc-04.jpg" data-title="청주 복대자이 더 스카이 · 기존 백시멘트" data-tag="밑작업" data-desc="기존 백시멘트와 파낸 줄눈 홈 깊이를 확인하는 접사">
+              <img src="img/bc-04.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 밑작업 — 파낸 줄눈 홈과 기존 백시멘트 접사">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">기존 백시멘트</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/bc-05.jpg" data-title="청주 복대자이 더 스카이 · 타일 줄눈 제거" data-tag="밑작업" data-desc="백시멘트를 타일 두께 2/3 이상 깊게 제거한 줄눈 홈 접사">
+              <img src="img/bc-05.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 밑작업 — 백시멘트를 2/3 이상 깊게 제거한 줄눈 홈 접사">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">줄눈 제거 후</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/bc-06.jpg" data-title="청주 복대자이 더 스카이 · 샤워부스 벽 3면" data-tag="밑작업" data-desc="샤워부스 벽 3면 — 기존 백시멘트 제거를 마친 욕실">
+              <img src="img/bc-06.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 밑작업 — 샤워부스 벽 3면 백시멘트 제거">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">샤워부스 벽 3면</span>
+            </button>
+            <button class="shot shot--work" type="button" data-src="img/bc-07.jpg" data-title="청주 복대자이 더 스카이 · 고온 스팀" data-tag="밑작업" data-desc="고온 스팀청소기로 파낸 홈과 틈새 분진까지 살균 소독">
+              <img src="img/bc-07.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 밑작업 — 고온 스팀청소로 살균 소독하는 모습">
+              <span class="shot-tag">밑작업</span><span class="shot-cap">고온 스팀 살균</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-08.jpg" data-title="청주 복대자이 더 스카이 · 거실·주방·복도" data-tag="시공 후" data-desc="거실·주방·복도 넓은 타일 바닥을 케라폭시로 마감">
+              <img src="img/bc-08.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 거실·주방·복도 케라폭시 줄눈 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">거실 · 시공 후</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-09.jpg" data-title="청주 복대자이 더 스카이 · 거실" data-tag="시공 후" data-desc="거실 전체 — 창가 쪽에서 본 타일 바닥 케라폭시 마감">
+              <img src="img/bc-09.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 창가에서 본 거실 타일 바닥 케라폭시 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">거실 전체</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-10.jpg" data-title="청주 복대자이 더 스카이 · 거실 야간" data-tag="시공 후" data-desc="조명이 켜진 거실 — 케라폭시로 마감한 타일 바닥">
+              <img src="img/bc-10.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 조명이 켜진 야간 거실 바닥 케라폭시 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">거실 야간</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-11.jpg" data-title="청주 복대자이 더 스카이 · 욕실 전체" data-tag="시공 후" data-desc="욕조와 세면대가 있는 욕실 전체 — 벽·바닥·샤워부스 케라폭시 마감">
+              <img src="img/bc-11.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 욕조와 세면대가 있는 욕실 전체">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕실 전체</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-12.jpg" data-title="청주 복대자이 더 스카이 · 욕실 바닥" data-tag="시공 후" data-desc="변기 옆 욕실 바닥 — 케라폭시로 마감한 바닥 줄눈">
+              <img src="img/bc-12.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 변기 옆 욕실 바닥 케라폭시 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕실 바닥</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-13.jpg" data-title="청주 복대자이 더 스카이 · 욕실 바닥 전체" data-tag="시공 후" data-desc="세면대·변기 주변과 배수구까지 케라폭시로 마감한 욕실 바닥">
+              <img src="img/bc-13.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 변기와 배수구 주변을 케라폭시로 마감한 욕실 바닥">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">욕실 바닥 전체</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-14.jpg" data-title="청주 복대자이 더 스카이 · 줄눈 접사" data-tag="시공 후" data-desc="케라폭시로 마감한 줄눈 접사">
+              <img src="img/bc-14.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 케라폭시로 마감한 줄눈 접사">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">줄눈 접사</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-15.jpg" data-title="청주 복대자이 더 스카이 · 십자 줄눈" data-tag="시공 후" data-desc="케라폭시 십자 줄눈 접사">
+              <img src="img/bc-15.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 케라폭시 십자 줄눈 접사">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">십자 줄눈 접사</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-16.jpg" data-title="청주 복대자이 더 스카이 · 십자 줄눈" data-tag="시공 후" data-desc="케라폭시 십자 줄눈 접사">
+              <img src="img/bc-16.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 케라폭시 십자 줄눈 접사">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">십자 줄눈 접사</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-17.jpg" data-title="청주 복대자이 더 스카이 · 벽면 줄눈" data-tag="시공 후" data-desc="벽면 타일 세로 줄눈 접사 — 케라폭시 마감">
+              <img src="img/bc-17.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 벽면 타일 세로 줄눈 케라폭시 마감">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">벽면 줄눈</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-18.jpg" data-title="청주 복대자이 더 스카이 · 십자 줄눈" data-tag="시공 후" data-desc="케라폭시로 마감한 십자 줄눈 접사">
+              <img src="img/bc-18.jpg" width="466" height="350" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 케라폭시 십자 줄눈 접사">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">십자 줄눈</span>
+            </button>
+            <button class="shot shot--after" type="button" data-src="img/bc-19.jpg" data-title="청주 복대자이 더 스카이 · 십자 줄눈" data-tag="시공 후" data-desc="케라폭시로 마감한 십자 줄눈 접사">
+              <img src="img/bc-19.jpg" width="466" height="350" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 후 — 케라폭시 십자 줄눈 접사">
+              <span class="shot-tag">시공 후</span><span class="shot-cap">십자 줄눈</span>
+            </button>
+            <button class="shot shot--note" type="button" data-src="img/bc-20.jpg" data-title="청주 복대자이 더 스카이 · 현장" data-tag="현장" data-desc="충북 청주시 흥덕구 복대동 — 청주 톨게이트">
+              <img src="img/bc-20.jpg" width="966" height="725" loading="lazy" decoding="async" alt="청주 복대자이 더 스카이 시공 현장 — 청주 톨게이트">
+              <span class="shot-tag">현장</span><span class="shot-cap">현장 · 청주</span>
+            </button>
+          </div>
+        </div>
         <div class="panel" id="panel-dn" role="tabpanel" aria-labelledby="tab-dn" hidden>
           <div class="panel-head">
             <p class="site-meta"><strong>대전 e편한세상 둔산 2단지</strong> · 대전 서구 탄방동 구축 아파트 욕실·샤워부스 케라폭시 재시공 + 코너 아덱스 바이오 실리콘 마감 · 2026.12</p>
